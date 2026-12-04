@@ -121,7 +121,7 @@ def thin(series, step_days=7):
 
 # ----------------------------------------------------------------- sources
 def bis_policy(area):
-    url = f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.{area}?startPeriod=2022-01-01&format=csv"
+    url = f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.{area}?startPeriod=2023-01-01&format=csv"
     rows = list(csv.DictReader(io.StringIO(get(url))))
     s = sorted((r["TIME_PERIOD"], fnum(r["OBS_VALUE"])) for r in rows)
     return s, url
@@ -539,7 +539,7 @@ def build():
     if est:
         d, r0 = last_obs(list(est[0].values())[0])
         b["market"]["overnight"] = val(r0, d, "€STR, ECB", "https://data.ecb.europa.eu/data/datasets/EST")
-    yc = safe("ECB YC", ecb_series, "YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M+SR_6M+SR_1Y+SR_2Y", 800)
+    yc = safe("ECB YC", ecb_series, "YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M+SR_6M+SR_1Y+SR_2Y", 800) or (time.sleep(20) or safe("ECB YC (retry)", ecb_series, "YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M+SR_6M+SR_1Y+SR_2Y", 800))
     if yc:
         for tn, k in (("3m", "SR_3M"), ("6m", "SR_6M"), ("1y", "SR_1Y"), ("2y", "SR_2Y")):
             s = yc[0].get(f"YC.B.U2.EUR.4F.G_N_A.SV_C_YM.{k}", [])
