@@ -1,0 +1,2231 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <script type="text/javascript">
+        var ctx="/cbweb-mn";
+        var ctxStatics="/cbweb-mn/statics";
+ </script>
+
+
+<!-- create by zwy 2014.3.18 -->
+<html>
+<head>
+<title>ChinaBond-- ChinaBond Yield Curves</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="中债,收益率" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta http-equiv="Cache-Control" content="no-store" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
+<meta name="author" content="http://thinkgem.iteye.com"/><meta http-equiv="X-UA-Compatible" content="IE=7,IE=9,IE=10" />
+
+<script src="/cbweb-mn/statics/js/jquery/jquery-1.9.1.min.js" type="text/javascript"></script> 
+<!-- <script type="text/javascript" src="http://cdn.hcharts.cn/jquery/jquery-1.8.3.min.js"></script>  -->
+
+	
+		<link rel="stylesheet" href="/cbweb-mn/statics/css/login_zhai_en.css" type="text/css" id="css"/>	
+	
+	
+
+<link rel="stylesheet" href="/cbweb-mn/statics/css/zTreeStyle/zTreeStyle.css" type="text/css"/>
+<script type="text/javascript" src="/cbweb-mn/statics/js/jquery-ztree/jquery.ztree.core-3.5.js"></script>
+<script type="text/javascript" src="/cbweb-mn/statics/js/jquery-ztree/jquery.ztree.excheck-3.5.js"></script>
+<script src="/cbweb-mn/statics/My97DatePicker/WdatePicker.js" type="text/javascript"></script>
+<script type="text/javascript" src="/cbweb-mn/statics/js/custom/changewidth1.js"></script>
+<link rel="stylesheet" type="text/css" href="/cbweb-mn/statics/css/btn.css"/>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta http-equiv="Cache-Control" content="no-store" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Expires" content="0" />
+<meta name="author" content="http://thinkgem.iteye.com"/><meta http-equiv="X-UA-Compatible" content="IE=7,IE=9,IE=10" />
+<script src="/cbweb-mn/statics/js/higchart/highstock_curve.js" type="text/javascript"></script>
+
+
+<script type="text/javascript">
+var _isJSReady = false;
+var _isFlashReady = false;
+
+function isJSReady(){
+	  return _isJSReady;
+};
+
+
+function flashReadyHandler(){
+	_isFlashReady = true;
+};
+
+function getFlash(ObjId,embId) {
+	  if(navigator.appName.indexOf("Microsoft") != -1) {
+	  	  return document.getElementById(ObjId);
+	  }else{
+	  	  return document.getElementById(embId);
+	  }
+};
+
+
+	function init(ycDefId) {
+		var url = "/cbweb-mn/yc/ycDetail?ycDefIds=" + ycDefId + "&&zblx=txy&&workTime=&&dxbj=&&qxlx=&&yqqxN=&&yqqxK=&&wrjxCBFlag=0&locale=en_US";
+		$.ajax({
+            type: "post",
+            url: url,
+            cache:false,
+            dataType: "html", 
+            success: function (data) {
+            	queryBzqx(ycDefId);
+                $("#detailFrame").html(data);
+            } 
+          });
+		
+		_isJSReady = true;
+	}
+	
+
+	function searchDetail(zblx, workTime, dxbj, qxlx, yqqxN, yqqxK,showFlg,wrjxCBFlag) {
+		var ycDefIds = getCheckNode();
+		if(showFlg){
+			document.getElementById("detailFrame").style["display"]="";
+			var url = "/cbweb-mn/yc/ycDetail?ycDefIds="+ycDefIds+"&&zblx="+
+			zblx+"&&workTime="+workTime+"&&dxbj="+dxbj+"&&qxlx="+
+			qxlx+"&&yqqxN="+yqqxN+"&&yqqxK="+yqqxK+"&&wrjxCBFlag="+wrjxCBFlag+"&&locale=en_US";
+			$.ajax({
+	            type: "post",
+	            url: url,
+	            cache:false,
+	            dataType: "html", 
+	            success: function (data) {
+	                $("#detailFrame").html(data);
+	            } 
+	          });
+		}else{
+			document.getElementById("detailFrame").style["display"]="none";
+		}
+
+	}
+	
+    var setting = {
+            check: {
+                enable: true,
+                chkStyle: "checkbox"
+            },
+            data: {
+                simpleData: {
+                    enable: true
+                }
+            }, 
+            callback: {
+            	beforeCheck: zTreeBeforeCheck,
+            	onClick: onClick,
+                onCheck: zTreeOnCheck
+            	//beforeClick:zTreeBeforeClick
+            }
+        };
+    
+    	function zTreeBeforeCheck(treeId, treeNode){
+    		var ycDefIds = getCheckNode().length;
+    		var flag = null;
+    		ycDefIds = getChildrenLength(treeNode,ycDefIds);
+    	/* 	if(treeNode.isParent){
+    			var childrenl = treeNode.children.length;
+        		if(treeNode.checked == false){
+        			ycDefIds = ycDefIds + childrenl;
+        		}else{
+        			ycDefIds = ycDefIds - childrenl;
+        		}
+    		}else{
+    			if(treeNode.checked == false){
+        			ycDefIds = ycDefIds + 1;
+        		}else{
+        			ycDefIds = ycDefIds - 1;
+        		}
+    		} */
+    		
+    		if(globalPage == "txy"){
+    			flag =msg.msgxyzbzdxq + maxSel + msg.msgcxxz;
+    		}else if(globalPage == "tyz"){
+    			flag = msg.msgyzzdxq + maxSel + msg.msgcxxz;
+    		}else if(globalPage == "txym"){
+    			flag = msg.msgxyzbzdxqytqx;
+    		}else if(globalPage == "txyz"){
+    			flag = msg.msgsyzzb;
+    		}
+    		
+    		if(ycDefIds > maxSel){
+	           	alert(flag);
+	           	return false;
+           	} else{
+           		return true;
+           	}
+    	}
+    	
+       function getChildrenLength(treeNode,ycDefIds){
+    		if(treeNode.isParent){
+    			 var obj  = treeNode.children;
+    			 if(obj == undefined){
+    				 return ycDefIds;
+    			 }
+    	    	   for(var i =0; i < obj.length;i++){
+    	    		   if(obj[i].isParent){
+    	    			   getChildrenLength(obj[i],ycDefIds);
+    	    			   var children = obj[i].children;
+    	    			   var childrenl;
+    	    			   if(children == undefined){
+    	    				   childrenl = 0;
+    	    			   }else{
+    	    				   childrenl = obj[i].children.length;
+    	    			   }
+	   	    	       	   if(obj[i].checked == false){
+	   	    	       			ycDefIds = ycDefIds + childrenl;
+	   	    	       		}else{
+	   	    	       			ycDefIds = ycDefIds - childrenl;
+	   	    	       		}
+    	    		   }else{
+    	    			   if(obj[i].checked == false){
+    	   	       			ycDefIds = ycDefIds + 1;
+    		   	       		}else{
+    		   	       			ycDefIds = ycDefIds - 1;
+    		   	       		}
+    	    		   }
+    	    	   }
+    		}else{
+    			if(treeNode.checked == false){
+        			ycDefIds = ycDefIds + 1;
+        		}else{
+        			ycDefIds = ycDefIds - 1;
+        		}
+    		}
+    	  
+    	   return ycDefIds;
+       }
+    	
+    	
+        function onClick(e, treeId, treeNode) {
+            var zTree = $.fn.zTree.getZTreeObj("treeDemo");
+            zTree.checkNode(treeNode, !treeNode.checked, null, true);
+            return false;
+        }
+        
+        function zTreeOnCheck(event, treeId, treeNode) {
+        	//treeNode.check_Child_State=-1;
+        	//child(treeNode);
+        	getCheckNode();
+        	changeWrjxStatus();
+			changeDfStatus();//选中地方政府债的时候执行
+        	queryBzqx();
+        };
+		//判断是否选中地方政府债
+		var mark = 0;
+		function changeDfStatus() {
+			var defId = msg.czbdfzfzqid;//财政部地方政府债
+			var ycDefIds = getCheckNode();
+			if (ycDefIds.length != 0 && ycDefIds.indexOf(defId) == 0) {
+				if (ycDefIds.length > 1) {
+					alert("MOF-China Local Government Bond Yield Curve only support individual query");
+					return;
+				} else {
+					// 渲染新页面
+					var url = "/cbweb-mn/isDfzfqx?ycDefIds=" + ycDefIds + "&locale=en_US";
+					$.ajax({
+						type: "post",
+						url: url,
+						cache: false,
+						dataType: "html",
+						success: function (data) {
+							$("#isDfzfqx").html(data);
+						}
+					});
+					mark = 1;
+				}
+			} else {
+				if (mark != 0) {
+					// 渲染新页面
+					var url = "/cbweb-mn/isDfzfqx?ycDefIds=" + ycDefIds + "&locale=en_US";
+					$.ajax({
+						type: "post",
+						url: url,
+						cache: false,
+						dataType: "html",
+						success: function (data) {
+							$("#isDfzfqx").html(data);
+						}
+					});
+					mark = 0;
+				}
+			}
+		}
+        function child(treeNode){
+        	if(treeNode.isParent){
+        		var childrenS = treeNode.children;
+        		for(var i = 0; i < childrenS.length; i++){
+       				child(childrenS[i]);
+       				treeNode.checked=false;
+        		}
+        	}else{
+        		treeNode.checked = false;
+        	}
+        }
+        
+        function queryBzqx(ycDefId){
+        	var ycDefIds = new Array();
+             ycDefIds = getCheckNode();
+             /*var flag = null;
+           	if(ycDefIds.length > maxSel){
+           	    flag = msg.msgxyzbzdxq + maxSel + msg.msgcxxz;
+	           	alert(flag);
+	           	return;
+           	}  */
+           
+            var url = "/cbweb-mn/yc/bzqx?ycDefIds="+ycDefIds;
+            $.ajax({
+            	type: "post",
+	            url: url,
+	            cache:false,
+	            dataType: "json", 
+	            success: function (data) {
+	            	del();
+	            	for(var i = 0; i < data.length; i++){
+	            		var bzqx = data[i].bzqx;
+	            		var bzqxsz = data[i].bzqxsz;
+	            		var bzqxdw = data[i].bzqxdw;
+	            		
+	            		var elem_li = document.createElement('li');
+	                	var elemId = "gjqxli"+bzqx;
+	                 	elem_li.id= elemId;
+	                	document.getElementById("gjqxul").appendChild(elem_li);
+						if (ycDefId == msg.czbdfzfzqid) {
+							document.getElementById(elemId).innerHTML='<input type="checkbox" name="yzgjqxcheck" checked="checked" id='+bzqx+','+bzqxsz+bzqxdw+' value='+bzqx+','+bzqxsz+bzqxdw+' ><span>'+bzqxsz+' '+bzqxdw+'</span></br>';
+						} else {
+	                		document.getElementById(elemId).innerHTML='<input type="checkbox" name="yzgjqxcheck" id='+bzqx+','+bzqxsz+bzqxdw+' value='+bzqx+','+bzqxsz+bzqxdw+' ><span>'+bzqxsz+' '+bzqxdw+'</span></br>';
+						}
+					}
+					var checkeds = checkedli();
+	            	//用来判断选中了几个关键期限
+	            	var k = 0;
+	                //保留上次选中的关键期限
+	            	for(var j = 0; j < checkeds.length; j++){
+	            		if(document.getElementById(checkeds[j]) != null){
+	            			document.getElementById(checkeds[j]).checked = true;
+	            			k++;
+	            		}
+	            	}
+					//增加全选按钮  并判断全选按钮是否选中
+					if (k == data.length && k != 0) {
+						document.getElementById("yzgjqxyxx").innerHTML = msg.msgyxqb;
+
+						var e = document.createElement('li');
+						e.id = "gjqxqx";
+						var $input = $('<input type="checkbox" id="yzGjqxCheckAll" checked="checked" ><span> ' + msg.msgqx + '</span></br>');
+						document.getElementById("gjqxul").appendChild(e);
+						$('#gjqxqx').append($input);
+					} else {
+						if (k == 0) {
+							document.getElementById("yzgjqxyxx").innerHTML = msg.msgwxz;
+						} else {
+							document.getElementById("yzgjqxyxx").innerHTML = msg.msgyx + k + msg.msgx;
+						}
+						var e = document.createElement('li');
+						e.id = "gjqxqx";
+						var $input = $('<input type="checkbox" id="yzGjqxCheckAll" ><span> ' + msg.msgqx + '</span></br>');
+						document.getElementById("gjqxul").appendChild(e);
+						$('#gjqxqx').append($input);
+					}
+				}
+            });
+        }
+        
+        function  checkedli(){
+        	var gjqx = document.getElementsByName("yzgjqxcheck");
+        	var checks = new Array();
+            for(var i = 0; i < gjqx.length; i++){
+            	var oChkb = gjqx[i];
+            	if(oChkb.checked == true){
+            		checks.push(oChkb.value);
+            	}
+            }
+            return checks;
+        }
+        
+        function del(){
+        	var ul = document.getElementById("gjqxul");
+        	var length = ul.childNodes.length;
+        	for(var i = length-1; i > 0; i--){
+        		ul.removeChild(ul.childNodes[i]);
+        	}
+        }
+        
+        function callAsChangeWrjxStatus() {
+    		if (true) {
+    			var myFlex = getFlash("tuxing", "tuxing2");
+    			wrjxFlg = myFlex.changeWrjxStatus();
+    		}
+    		return wrjxFlg;
+    	}
+        
+        function getCheckNode(){
+            var zTree = $.fn.zTree.getZTreeObj("treeDemo");
+            var nodes = zTree.getCheckedNodes(true);
+           	var ycDefIds = Array();
+           	for(var i = 0; i < nodes.length; i++){
+           		if(nodes[i].isParent == false){
+           			ycDefIds.push(nodes[i].id);
+           		}
+           	}
+            return ycDefIds;
+        }
+        
+        var zNodes =[];
+        function ajaxData(url){
+            $.ajax({
+              type: "post",
+              url: url,
+              cache:false,
+              dataType: "json", 
+              success: function (data) {
+                  zNodes = data;
+                  $.fn.zTree.init($("#treeDemo"), setting, zNodes);
+              } 
+            });
+        }
+        $(document).ready(function(){
+        	 if(!isPC()){
+        		document.getElementById("kzpDiv").style.display="none";
+        	 }
+             var url = "/cbweb-mn/yc/queryTree?locale=en_US";
+             ajaxData(url);
+        });
+    	//判断访问是否来自PC设备
+    	function isPC(){
+    		var sUserAgent = navigator.userAgent.toLowerCase();  
+            var bIsIpad = sUserAgent.match(/ipad/i) == "ipad";  
+            var bIsIphoneOs = sUserAgent.match(/iphone os/i) == "iphone os";  
+            var bIsMidp = sUserAgent.match(/midp/i) == "midp";  
+            var bIsUc7 = sUserAgent.match(/rv:1.2.3.4/i) == "rv:1.2.3.4";  
+            var bIsUc = sUserAgent.match(/ucweb/i) == "ucweb";  
+            var bIsAndroid = sUserAgent.match(/android/i) == "android";  
+            var bIsCE = sUserAgent.match(/windows ce/i) == "windows ce";  
+            var bIsWM = sUserAgent.match(/windows mobile/i) == "windows mobile";  
+            if (bIsIpad || bIsIphoneOs || bIsMidp || bIsUc7 || bIsUc || bIsAndroid || bIsCE || bIsWM) {  
+                return false;  
+            } else {  
+                return true; 
+            }  
+    	}
+Highcharts.setOptions({
+	global: {//变为中国时间
+		useUTC: false
+	},
+	lang : {
+		rangeSelectorZoom : '' //去掉zoom
+	}
+});//获取当前时间
+Highcharts.Pointer.prototype.onContainerClick= function (a){
+	return ;
+};
+</script>
+</head>
+
+<body>
+	
+  <div class="head">
+       <div class="fl topleft">
+           <div class="logo">
+				<span><img src="/cbweb-mn/statics/images/logo.jpg" /></span>	
+           </div>
+       </div>
+       <div class="fr topright">
+           <div class="menu">
+                <div class="fl"><img src="/cbweb-mn/statics/images/top.jpg"/></div>          
+               <div class="funicon" id="funicon">
+                   <ul>
+                       <li>
+							
+
+
+
+	
+
+	
+		<!-- 英文链接  -->
+		<a href="/cbweb-mn/yield_main?locale=en_US" class="m1" title="ChinaBond Yield Curves"/></a>
+		<a href="/cbweb-mn/val/val_query_list?locale=en_US" class="m2" title="ChinaBond Valuation"/></a>
+		<a href="/cbweb-mn/indices/single_index_query?locale=en_US" class="m3" title="ChinaBond Indices"/></a>
+		<a href="/cbweb-mn/var/var_main?locale=en_US" class="m4" title="ChinaBond VaR"/></a>
+		
+		
+			<a href="/cbweb-mn/login?locale=en_US&place=1" class="m5" title="Customer Indices"/></a>
+		
+		
+		<a href="/cbweb-mn/int/int_main?locale=en_US" class="m8" title="Instructions" target="_blank"/></a>
+	
+
+	
+
+
+
+
+
+                       </li>
+                   </ul>
+               </div>
+           </div>
+       </div>
+    </div>       
+    <!--头部部分-->
+	 <input id="locale" type="hidden" value="en_US" />
+	<div class="clear"></div>
+    <div class="daohangse">
+                    <div class="fl">
+                        <img src="/cbweb-mn/statics/images/dot4.gif" align="absmiddle" />
+                       Current Location：
+                       
+                       
+					    	
+				             	<a target="_blank" href="http://www.chinabond.com.cn/d2s/engindex.html" style="text-decoration: none;color:#666;">ChinaBond</a>
+				             
+				             
+				          
+                       
+                           -- <a href="/cbweb-mn/yield_main?locale=en_US" style="text-decoration: none;color:#666;" >ChinaBond Yield Curves</a>
+                    </div>
+                    <div id="kzpDiv" class="fr qh" style="padding-top:3px;">
+                        <a onclick="changeAutoWidth()" id="switchwidth" class="switchwidthzhai"
+                            href="javascript:;" title="Change to wide version"><img
+                            src="/cbweb-mn/statics/images/switch_width.png" /></a>
+                    </div>
+                    <div class="fr qh" style="padding-top:0px;">
+                           
+							 
+							<input class="lButton blue medium btn" type="button" id="mybutton" value="中文" onclick="window.location = '/cbweb-mn/yield_main?locale=zh_CN'"/> 
+							 
+							 
+							 
+                    </div>
+                    
+                    <div class="clear"></div>
+     </div>
+     <!--导航-->
+     <div class="clear"></div>
+	
+	<div class="main" id="main">
+		<div class="width">
+                
+			<div class="fl treeleft ztree" id="treeDemo"></div>
+			<!--左边的菜单树-->
+			<div class="rightarea">
+				<div align="center">
+					<div id = "isDfzfqx"><!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>中债收益率图形</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <script type="text/javascript">
+        var ctx="/cbweb-mn";
+        var ctxStatics="/cbweb-mn/statics";
+ </script>
+
+
+
+	
+		<link rel="stylesheet" href="/cbweb-mn/statics/css/bondyield_en.css"
+			type="text/css" id="css" />
+		<script type="text/javascript"
+			src="/cbweb-mn/statics/js/yc/bondyields_en.js"></script>
+	
+	
+
+
+<script type="text/javascript" src="/cbweb-mn/statics/js/yc/xyBondYields.js"></script>
+<script type="text/javascript" src="/cbweb-mn/statics/js/yc/yzBondYields.js"></script>
+<script type="text/javascript"
+	src="/cbweb-mn/statics/js/yc/xyzBondYields.js"></script>
+<script type="text/javascript"
+	src="/cbweb-mn/statics/js/yc/commonBondYields.js"></script>
+<script type="text/javascript" src="/cbweb-mn/statics/js/svg/svg.min.js"></script>
+<script type="text/javascript"
+	src="/cbweb-mn/statics/js/xyz/xyzBondyields.js"></script>
+<script src="/cbweb-mn/statics/js/higchart/colorArr.js"></script>
+<script type="text/javascript"
+	src="/cbweb-mn/statics/js/jquery/jquery.contextmenu.r2.js"></script>
+<script type="text/javascript"
+	src="/cbweb-mn/statics/js/common/downloadImg.js"></script>
+<script src="/cbweb-mn/statics/js/higchart/exporting.js"
+	type="text/javascript"></script>
+<script src="/cbweb-mn/statics/js/higchart/offline-exporting_ly.js"type="text/javascript"></script>
+<script src="/cbweb-mn/statics/js/higchart/canvg.js" type="text/javascript"></script>
+<script src="/cbweb-mn/statics/js/higchart/rgbcolor.js"
+	type="text/javascript"></script>
+<script type="text/javascript" src="/cbweb-mn/statics/js/common/tableUtil.js"></script>
+	
+<script type="text/javascript">
+	var locale = document.getElementById("locale").value;
+	var ctx = null;
+	
+	var chart;
+	var yzChart;
+	var maxSel = 11;
+	var optionstext = new Array();
+ 	var optionsvalue = new Array();
+	var options = {
+			chart : {
+				animation : true,
+				exporting : {
+					enabled : true //用来设置是否显示‘打印’,'导出'等功能按钮，不设置时默认为显示
+				},
+				renderTo : 'container',
+				height: 480,
+				type: 'line',
+				animation:false
+			},
+			title : {
+				text : ''
+			},
+			rangeSelector: { //范围选择器
+	                enabled: false 
+	        },
+			xAxis : {
+			    tickAmount:500,
+				min : 0,
+				//tickInterval:0.01, 
+				tickWidth : 1,
+				gridLineWidth : 1,
+			    lineWidth : 1,
+				lineColor : 'black',
+				labels : {
+					align : 'center'
+
+				},
+				tickmarkPlacement : 'between',
+ 				showFirstLabel : true,
+ 				tickLength : 0,
+ 				allowDecimals : true, 
+ 				tickPositioner :function (){}
+			},
+			
+			yAxis : [ {
+				//min : 0,
+				labels : {
+					format : '{value:.,0f}',
+					padding : 50
+				},
+				title : {
+					text : ''
+				},
+				labels: {
+                    /* formatter: function() {
+                        return this.value.toFixed(2);//这里是两位小数，你要几位小数就改成几
+                    }, */
+	            },
+				allowDecimals : true,//是否显示小数
+				showFirstLabel : true,
+				tickPosition : 'outside',
+				tickLength : 5,
+				opposite : false,//设置y轴在对面显示
+				lineWidth : 1,//设置y轴的线宽
+				tickWidth : 1,
+				tickColor : 'black',
+				lineColor : 'black',
+				id: 'initY'
+			} ],
+
+			legend : {
+				enabled : false,
+				align : 'center',
+				verticalAlign : 'bottom'
+			},
+			credits : {
+				enabled : false
+			//去掉higcharts.com
+			},
+			navigation : {
+				buttonOptions : {//取消导航
+					enabled : false
+				}
+			},
+			tooltip : {
+				shared : false,
+				split : true,
+				animation : false,
+			    shape : 'square',
+				//backgroundColor: 'red', 
+			    crosshairs : {
+					width : 1,
+					color : 'red'
+				},
+				distance : 3,//距离某个点的距离
+				useHTML : true,
+				borderWidth : 1,
+				headerFormat : '<small style="background-color:#DC143C">{point.key}</small><table border="5">',
+				pointFormat : '<tr><td style="text-align: right,color:{point.color}">{point.y}</td></tr>',
+				footerFormat : '</table>',
+			},
+			plotOptions : {
+				 series: {
+					 point : {
+							events : {
+								mouseOver : function (){
+									keyClick();
+								},
+							     click: function(){
+							    	//keyClick();
+							    } 
+							}
+						},
+					events:{
+						click:function(){
+							
+						}
+					},
+					animation:false,
+				    states:{
+						 hover:{
+							//lineWidthPlus: 0  显示线上的某个点
+							enabled:false,
+						}, 
+					},
+				   /*  marker: {
+			             radius: 0
+			        }, */ 
+			        connectNulls:true,//连接空点
+				 },
+				 scatter:{
+					 marker :{
+						 radius:{
+							 
+						 }
+					 }
+				 }
+			},
+			series : []
+		}
+	
+	var yzoptions={
+			chart:{
+				height: 480,
+				renderTo : 'container',
+				type: 'line',
+			},
+			title:{
+				text:'',
+			},
+			xAxis:{
+				lineWidth : 1,//设置y轴的线宽
+				tickWidth : 1,
+				tickColor : 'black',
+				lineColor : 'black',
+				gridLineWidth : 1,
+				//tickmarkPlacement : 'between',
+ 				showFirstLabel : true,
+ 				tickLength : 5,
+ 				allowDecimals : true, 
+ 				tickPixelInterval:160,
+				dateTimeLabelFormats: {
+                    day: '%Y-%m-%d',
+                    week:'%Y-%m-%d',
+                    month: '%Y-%m',
+                    year: '%Y'
+                },
+                events: {
+                    setExtremes: function(e){
+                    	show_showAll(e);
+                    }
+                }
+			},
+			yAxis:{
+				showLastLabel:true,
+			    tickPosition : 'outside',
+				tickLength : 5,
+				opposite : false,//设置y轴在对面显示
+				lineWidth : 1,//设置y轴的线宽
+				tickWidth : 1,
+				tickColor : 'black',
+				lineColor : 'black',
+				gridLineWidth : 1,
+				title : {
+					text : ''
+				},
+				id:'initY',
+				labels: {
+                   /*  formatter: function() {
+                        return this.value.toFixed(2);//这里是两位小数，你要几位小数就改成几
+                    }, */
+	            },
+			},
+			scrollbar:{
+				enabled:false,
+			},
+            navigator : {
+            	 enabled : true,
+                 height:20,
+            	 //scrollbar:false,
+            	 //maskFill:"rgba(0, 0, 0, 0.2)",
+            	 maskFill:"#CCCCCC",
+           	     xAxis: {
+           	        tickWidth: 0,
+           	     	lineWidth: 0,
+           	    	gridLineWidth: 1,
+           	    	tickPixelInterval: 20,
+           	    	labels: true,
+           	    }, 
+           	   series: {
+           		    color: "RGB(255,255,255)", 
+		           // color: "#d7d7d7", 
+		            fillColor:"#FFFFFF",
+		            lineWidth: 0
+			   }  
+            },
+            rangeSelector : {
+            	enabled:false
+            },
+            legend : {
+				enabled : false,
+				align : 'center',
+				verticalAlign : 'bottom'
+			},
+			credits : {
+				enabled : false
+			//去掉higcharts.com
+			},
+			tooltip : {
+				shared : false,
+				split : true,
+				animation : false,
+				//backgroundColor: 'red', 
+				crosshairs : {
+					width : 1,
+					color : 'red'
+				},
+				distance : 4,//距离某个点的距离
+				useHTML : true,
+				borderWidth : 1,
+				headerFormat : '<small>{point.key}</small><table border="5">',
+				pointFormat : '<tr><td style="text-align: right,color:{point.color}">{point.y}</td></tr>',
+				footerFormat : '</table>'
+			},
+			plotOptions : {
+				 series: {
+					 point : {
+							events : {
+								mouseOver :function (){
+								},
+								 click: function(){
+							    	//keyClick();
+							    } 
+							}
+						},
+					 states:{
+							hover:{
+								//lineWidthPlus: 0,
+								enabled:false
+							}
+						}  
+				 },
+				 scatter:{
+					 marker :{
+						 radius:{
+							 
+						 }
+					 }
+				 },
+			},
+			navigation : {
+				buttonOptions : {//取消导航
+					enabled : false,
+				}
+			},
+			dfzfqx : '0',
+			series : [{
+				dataGrouping:{},
+				tooltip:{
+					xDateFormat : '%Y-%m-%d',
+				}
+			}]
+	}
+ 
+	var qxlxOptionsValue = new Array("0");
+	var menuWidth = "56px"; 
+    var menuItemWidth = "48px";
+    
+	$(document).ready(function() {
+		ctx = "/cbweb-mn";
+		var url = "/cbweb-mn/yc/inityc?xyzSelect=txy&&workTime=&&dxbj=0&&qxll=0&&yqqxN=N&&yqqxK=K&&wrjxCBFlag=0&&locale=en_US";
+		if(true){ 
+		     document.getElementById("container").style.marginTop = "0px"; 
+		     menuWidth = "106px";
+	    	 menuItemWidth = "98px";
+		 }
+		$.ajax({
+					type : "post",
+					url : url,
+					cache : false,
+					success : function(data) {
+						var mapAndList = eval(data);
+						//回购品种初始化
+						var hgpzData = mapAndList[0];
+						var graphData = mapAndList[1];
+						
+						if(graphData== null || graphData == ""){
+							alert(msg.msgwfcsh);
+							return ;
+						}
+						
+						for (var key in hgpzData){
+						    $("#hgpzUl").append("<li><input type='checkbox' name='yzhgpzcheck' value="+hgpzData[key]+"><span>"+hgpzData[key]+"</span></li>");
+						}
+						$("#hgpzUl").append("<li><input type='checkbox' name='yzhgpzcheck' id='yzhgpzcheckAll'><span>Select All<!-- 全选 --></span></li> ");
+						 /**
+					     * 重写内部的方法， 这里是将提示框即十字准星的隐藏函数关闭
+					     */
+					   /*  Highcharts.Pointer.prototype.reset = function () {
+					        return undefined;
+					    };  */
+					  /* Highcharts.Pointer.prototype.setDOMEvents.onclick= function (a){
+					    	return ;
+					     };  */
+					     
+						var list = eval(graphData);
+						var objectList = list[1];
+						maxSel = list[0];
+						var seriesDatas = new Array();
+						var ycDefNames = new Array();
+						var ycDefIds = new Array();
+						var workTime = "";
+						var isPoint = "";
+						for ( var i = 0; i < objectList.length; i++) {
+							ycDefNames.push(objectList[i].ycDefName);
+							workTime = objectList[i].worktime;
+							isPoint = objectList[i].isPoint;
+							seriesDatas.push(objectList[i].seriesData);
+							ycDefIds.push(objectList[i].ycDefId);
+						}
+						$("#startDate").val(workTime);
+						options.series = new Array();
+						options.chart.type = isPoint == false ? 'line' : 'scatter';
+						var i;
+						for (i = 0; i < seriesDatas.length; i++) {
+							options.series[i] = new Object();
+							options.series[i].name = ycDefNames[i];
+							options.series[i].data = seriesDatas[i];
+							options.series[i].color = colorArr[i];
+							options.series[i].id = ycDefIds[i];
+							
+							optionsvalue.push(ycDefNames[i]);
+							optionstext.push(ycDefIds[i]);
+							document.getElementById("zsqxmc").options.add(new Option(ycDefNames[i],ycDefIds[i]));
+							
+	                    	var qxmc = "qxmc"+i;
+                   			var dcqtd = "dcq"+i;
+                   			var color = "div"+i;
+                   			var syltd = "syl"+i;
+                   			document.getElementById(qxmc).innerHTML = ycDefNames[i];
+                   			document.getElementById(color).setAttribute("style","background-color:"+colorArr[i]+";width:10px;height:10px;margin-left:auto;margin-right:auto");
+                   		    document.getElementById(dcqtd).innerHTML = seriesDatas[i][0][0].toFixed(1);
+          			   		document.getElementById(syltd).innerHTML = seriesDatas[i][0][1];
+						}
+					    
+						//光标滑动 表格跟着移动
+				    	options.plotOptions.series.point.events.mouseOver = function(){
+							
+	                       var tableDataList = new Array();
+	                       for(var i = 0 ;i < seriesDatas.length; i++){
+	                    	   var qxmc = "qxmc"+i;
+                   			   var dcqtd = "dcq"+i;
+                   			   var color = "div"+i;
+                   			   var syltd = "syl"+i;
+                   			   
+	                   		   if(chart.series[i].yAxis.options.id !='initY'){
+	               				  document.getElementById(qxmc).innerHTML = ycDefNames[i]+ msg.msgyz;
+	               			   }else{
+	               				  document.getElementById(qxmc).innerHTML = ycDefNames[i];
+	               			   }
+                   			   document.getElementById(color).setAttribute("style","background-color:"+colorArr[i]+";width:10px;height:10px;margin-left:auto;margin-right:auto");
+	                    	   for(var j = 0 ;j <seriesDatas[i].length;j++){
+	                    		   var dcq = seriesDatas[i][j][0];
+	                    		   if(this.x == dcq){
+	                    			   if(this.x % 1 == 0){
+	        							   chart.axes[0].drawCrosshair(null,chart.series[i].data[j]);
+	        						   }else{
+	        							   
+	        							   chart.axes[0].hideCrosshair();
+	        							   chart.tooltip.hide(this);
+	        						   }
+	                    			   var syl = seriesDatas[i][j][1];
+	                    			   document.getElementById(dcqtd).innerHTML = dcq.toFixed(1);
+	                    			   document.getElementById(syltd).innerHTML = syl;
+	                    			   break;
+	                    		   }
+	                    	   }
+	                       }
+	                       
+				    	}
+						options.dfzfqx = '0';
+					 	 options.xAxis.tickPositioner = function () {
+							var maxVal = 0;
+							var xAxis = [];
+							var seriesData = seriesDatas[0];
+							for ( var i = 0; i < seriesData.length; i++) {
+								var maxBzqx = seriesData[i][0];
+								if (maxBzqx > maxVal) {
+									maxVal = maxBzqx;
+								}
+							}
+							var xs = new Array(0.5, 3, 5, 9,
+									15, 20, 30, 50, 100);
+							for ( var i = 0; i < xs.length; i++) {
+								if (Number(xs[i]) <= maxVal) {
+									xAxis.push(xs[i]);
+								}
+							}
+							
+							return xAxis;
+						}  
+						chart = new Highcharts.Chart(options);
+						init('2c9081e50a2f9606010a3068cae70001');
+					},
+					error : function() {
+						//alert(msg.msgcshsb);
+					}
+				});
+	 	onRightClick();
+	 	keyClick();
+        $('#xyz').contextMenu('myMenu2', {
+			
+		    //菜单样式 
+			menuStyle : {
+				width : menuWidth
+			},
+			//菜单项样式 
+			itemStyle : {
+				color : 'black',
+				fontSize : "12px",
+				width : menuItemWidth
+			},
+			//菜单项鼠标放在上面样式 
+			itemHoverStyle : {
+				backgroundColor : '#EBF6FB'
+			},
+
+			bindings : {
+				//生成图片
+				'sctp' : function(t) {
+					downLoadxyz();
+				}
+			}
+		});
+        fixedTableHeader2('table1',5);
+	});
+	
+</script>
+<style type="text/css">
+
+ .t2{
+    border:0px solid #ccc;
+    width:100%;
+    margin: 0px auto;
+    background: #ccc;
+ }
+ 
+ .t2 tr{
+  border:1px solid #ccc;
+ }
+ .t2 td{
+    background: #fff;
+    font-size: 12px;
+    height: 30px;
+    line-height: 30px;
+    color: #333;
+ }
+.t1 tr{
+  border:1px solid #ccc;
+ }
+</style>
+
+    <style type="text/css">
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+        .tdl{
+           padding-left: 5px;
+        }
+
+        .fixedThead {
+            display: block;
+            width: 100%;
+        }
+        
+        .fixedThead td{
+            width:200px;
+        }
+ 		.scrollTbody td{
+ 		 	width:200px;
+ 		}
+        .scrollTbody {
+            display: block;
+            height:97px;
+            overflow: auto;
+            width: 100%;
+        }
+
+        .table td, .table th {
+            border-bottom: none;
+            border-left: none;
+            border-right: 1px solid #CCC;
+            border-top: 1px solid #CCC; 
+        }
+
+        .table tr {
+            border-left: 1px solid #CCC;
+            border-bottom: 1px solid #CCC;
+            
+        }
+
+        thead.fixedThead tr th:last-child {
+            color: #FF0000;
+        }
+    </style>
+
+</head>
+<body style="background-color: white;"  oncontextmenu='return false' ondragstart='return false' onselectstart='return false' 
+onselect='document.selection.empty()' oncopy='document.selection.empty()'>
+	<input id="locale" type="hidden" value="en_US" />
+	<div id="bondyId" style="width: 100%;">
+
+		<div style="width: 100%;" id="txy">
+			<div align="left">
+				<label>Coordinates: <!-- 坐标类型: --></label>
+				<select name="select" id="zblxXY" onchange="selectzblx(this.value)">
+					<option value="txy" selected="selected">
+						x-y axis
+						<!-- X-Y坐标 -->
+					</option>
+					<option value="tyz">
+						y-z axis
+						<!-- Y-Z坐标 -->
+					</option>
+					<option value="txym">
+						x-y axis with multiple dates
+						<!-- X-Y坐标多时间点 -->
+					</option>
+					<option value="txyz">
+						x-y-z axis
+						<!-- X-Y-Z坐标 -->
+					</option>
+				</select> <label>Date:
+					<!-- 日期: --></label>
+				
+					
+						<input id="startDate" type="text" style="width: 80px" class="date"
+							value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+						,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('startDate'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+					
+					
+				
+				<label>Contrast by:
+					<!-- 点线比较: --></label> <select id="dxbj">
+					<option value="0">
+						Curves
+						<!-- 曲线对比 -->
+					</option>
+
+
+
+
+					<option value="2">
+						Market Members’ Valuation
+						<!-- 成员估值点 -->
+					</option>
+					<option value="3">
+						Spread Curve (for two curves)
+						<!-- 点差曲线(适用两条曲线) -->
+					</option>
+
+
+
+
+				</select>
+			</div>
+			<div style="padding-top: 3px; float: left" align="left">
+				<label>Curve Type:
+					<!-- 曲线类型: --></label>
+				<div class="select_checkBox">
+					<div class="chartQuota" onclick="xyQxlxOnClick()">
+						<p>
+							<a href="javascript:;" hidefocus="true" title=""><span
+								id="yxx" style="white-space: nowrap;">1 selected <!-- 已选1项 --></span> <b></b> </a>
+							<img src="/cbweb-mn/statics/images/arrows.png" id="arrows">
+						</p>
+
+					</div>
+					<br>
+					<div class="chartOptionsFlowTrend">
+						<ul>
+							<li class=""><input type="checkbox" name='xycheck'
+								checked="checked" value="0"><span>Yield to Maturity Curve <!-- 到期收益率曲线 --></span>
+							</li>
+							<li class=""><input type="checkbox" name='xycheck' value="1"><span>Spot Rate Curve <!-- 即期收益率曲线 --></span>
+							</li>
+							<li class=""><input type="checkbox" name='xycheck' value="2"><span>Forward Rate (Spot Rate) Curve <!-- 远期的即期收益率曲线 --></span>
+							</li>
+							<li class=""><input type="checkbox" name='xycheck' value="3"><span>Forward Rate (YTM) Curve <!-- 远期的到期收益率曲线 --></span>
+							</li>
+							<li class=""><input type="checkbox" id="checkAll"><span>Select All <!-- 全选 --></span></li>
+						</ul>
+					</div>
+				</div>
+				<label>Forward Term:
+					<!-- 远期期限: --></label> <select id="yqqxN" onchange="selectOrDisabled()">
+					<option value="N">
+						N
+						<!-- N -->
+					</option>
+					<option value="1">
+						1
+						<!-- 1 -->
+					</option>
+					<option value="2">
+						2
+						<!-- 2 -->
+					</option>
+					<option value="3">
+						3
+						<!-- 3 -->
+					</option>
+					<option value="4">
+						4
+						<!-- 4 -->
+					</option>
+					<option value="5">
+						5
+						<!-- 5 -->
+					</option>
+				</select> <select id="yqqxK" onchange="selectOrDisabled()">
+					<option value="K">
+						K
+						<!-- K -->
+					</option>
+					<option value="1">
+						1
+						<!-- 1 -->
+					</option>
+					<option value="2">
+						2
+						<!-- 2 -->
+					</option>
+					<option value="3">
+						3
+						<!-- 3 -->
+					</option>
+					<option value="4">
+						4
+						<!-- 4 -->
+					</option>
+					<option value="5">
+						5
+						<!-- 5 -->
+					</option>
+				</select>
+			</div>
+			<div style="float: left; display: inherit; padding-left: 10px;"
+				id="wrjxDiv">
+				<label>Five-Day Average Curve
+					<!-- 五日均线 --></label> <input name="wrjx" id="wrjx" type="checkbox" value="" />
+			</div>
+			<div style="height: 23px;">
+				<button onclick="searchXY_Click(0)" id="xyButton"
+					style="padding-right: 0px, marggent-right:0px; float: right;">
+					Search
+					<!-- 查询 -->
+				</button>
+			</div>
+		</div>
+
+		<div style="width: 100%; display: none" id="tyz" align="left">
+			<div align="left">
+				<label>Coordinates: <!-- 坐标类型： --></label>
+				<select id="zblxYZ" onchange="selectzblx(this.value)">
+					<option value="txy">
+						x-y axis
+						<!-- X-Y坐标 -->
+					</option>
+					<option value="tyz" selected="selected">
+						y-z axis
+						<!-- Y-Z坐标 -->
+					</option>
+					<option value="txym">
+						x-y axis with multiple dates
+						<!-- X-Y坐标多时间点 -->
+					</option>
+					<option value="txyz">
+						x-y-z axis
+						<!-- X-Y-Z坐标 -->
+					</option>
+				</select> <label>Compare Type:
+					<!-- 比较类型: --> </label> <select id="Yzbjlx" style="width: 170px;"
+					onchange="bjlxChange(this.value)">
+					<option value="no">
+						Default
+						<!-- 默认 -->
+					</option>
+					<option value="zqqxlx">
+						Central Bank Bill Issuance Rate 
+						<!-- 央票发行利率 -->
+					</option>
+					<option value="yzhgpz">
+						Repo Rate
+						<!-- 回购利率 -->
+					</option>
+					<option value="shiborlx">
+						Shibor Rate 
+						<!-- shibor类型 -->
+					</option>
+					<option value="dcqx">
+						Spread Curve (for two curves)
+						<!-- 点差曲线(适用两条曲线) -->
+					</option>
+					<option value="pjx">
+						Moving Average Line
+						<!-- 平均线 -->
+					</option>
+				</select> <label>key terms
+					<!-- 待偿期(年): 关键期限(年)-->:</label>
+				<div class="select_checkBox2">
+					<div class="chartQuota2" onclick="yzGjqxOnClick()">
+						<p>
+							<a href="javascript:;" hidefocus="true" title=""><span
+								id="yzgjqxyxx" style="white-space: nowrap;">not selected <!-- 已选1项 --></span> <b></b> </a>
+							<img src="/cbweb-mn/statics/images/arrows.png" id="arrows">
+						</p>
+
+					</div>
+					<br>
+					<div class="chartOptionsFlowTrend2">
+						<ul id="gjqxul" style="width: 100%">
+							
+						</ul>
+					</div>
+				</div>
+					
+				<!-- 填写多个待偿期时,请在半角输入法状态下输入待偿期(格式为数字类型),并且用分号分隔,例如:1;3;5 -->
+			</div>
+			<div style="padding-top: 3px;" align="left">
+				<label>Curve Type:
+					<!-- 曲线类型: --></label>
+				<div class="select_checkBox">
+					<div class="chartQuota" onclick="yzQxlxOnClick()">
+						<p>
+							<a href="javascript:;" hidefocus="true" title=""><span
+								id="yzyxx" style="white-space: nowrap;">1 selected <!-- 已选1项 --></span> <b></b> </a>
+							<img src="/cbweb-mn/statics/images/arrows.png" id="arrows">
+						</p>
+
+					</div>
+					<br>
+					<div class="chartOptionsFlowTrend">
+						<ul>
+							<li class=""><input type="checkbox" name='yzcheck'
+								checked="checked" value="0"><span>Yield to Maturity Curve <!-- 到期收益率曲线 --></span>
+							</li>
+							<li class=""><input type="checkbox" name='yzcheck' value="1"><span>Spot Rate Curve
+									<!-- 即期收益率曲线 --></span></li>
+							<li class=""><input type="checkbox" name='yzcheck' value="2"><span>Forward Rate (Spot Rate) Curve
+									<!-- 远期的即期收益率曲线 --></span></li>
+							<li class=""><input type="checkbox" name='yzcheck' value="3"><span>Forward Rate (YTM) Curve
+									<!-- 远期的到期收益率曲线 --></span></li>
+							<li class=""><input type="checkbox" id="yzcheckAll"><span>Select All
+									<!-- >全选 --></span></li>
+						</ul>
+					</div>
+				</div>
+				<label>Forward Term:
+					<!-- 远期期限: --></label> <select id="YzyqqxN" onchange="selectOrDisabled()">
+					<option value="N">
+						N
+						<!-- N -->
+					</option>
+					<option value="1">
+						1
+						<!-- 1 -->
+					</option>
+					<option value="2">
+						2
+						<!-- 2 -->
+					</option>
+					<option value="3">
+						3
+						<!-- 3 -->
+					</option>
+					<option value="4">
+						4
+						<!-- 4 -->
+					</option>
+					<option value="5">
+						5
+						<!-- 5 -->
+					</option>
+				</select> <select id="YzyqqxK" onchange="selectOrDisabled()">
+					<option value="K">
+						K
+						<!-- K -->
+					</option>
+					<option value="1">
+						1
+						<!-- 1 -->
+					</option>
+					<option value="2">
+						2
+						<!-- 2 -->
+					</option>
+					<option value="3">
+						3
+						<!-- 3 -->
+					</option>
+					<option value="4">
+						4
+						<!-- 4 -->
+					</option>
+					<option value="5">
+						5
+						<!-- 5 -->
+					</option>
+				</select> <label>Date From:
+					<!-- 时间段： --> </label>
+				
+					
+						<input id="YzstartDate" type="text" style="width: 80px"
+							class="date" value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+								 ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('YzstartDate'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+					
+					
+				
+
+				<label>To: <!-- 到：  --></label>
+				
+					
+						<input id="YzEndDate" type="text" style="width: 80px" class="date"
+							value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+								 ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('YzEndDate'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+					
+					
+				
+
+			</div>
+			<div id="clxlPar"
+				style="display: inherit; padding-top: 3px; overflow: hidden; position: relative;"
+				align="left"; >
+				<label>Unit of Time:
+					<!-- 查询类型: --></label> <select id="Yzcxlx" style="font-size: 12px;">
+					<option value="day">
+						Day
+						<!-- 天 -->
+					</option>
+					<option value="week">
+						Week
+						<!-- 周 -->
+					</option>
+					<option value="month">
+						Month
+						<!-- 月 -->
+					</option>
+					<option value="quarter">
+						Quarter
+						<!-- 季 -->
+					</option>
+				</select>
+				<button class="yzButton" onclick="searchYZ_Click()"
+					style="padding-right: 0px, marggent-right:0px; float: right;">
+					Search
+					<!-- 查询 -->
+				</button>
+			</div>
+
+			<div id="qxlxPar" style="display: none; padding-top: 4px;"
+				align="left">
+				<label>Term Type:
+					<!-- 期限类型： --></label>
+				<div class="select_checkBox1">
+					<div class="chartQuota1" onclick="qxlxParOnClick()">
+						<p>
+							<a href="javascript:;" hidefocus="true" title=""><span
+								id="yzqxlxyxx" style="white-space: nowrap;">not selected <!-- 未选中 --></span> <b></b> </a> <img
+								src="/cbweb-mn/statics/images/arrows.png" id="arrows">
+						</p>
+					</div>
+					<br>
+					<div class="chartOptionsFlowTrend1">
+						<ul>
+							<li class=""><input type="checkbox" name='yzqxlxcheck'
+								value="3;M"><span>3M</span></li>
+							<li class=""><input type="checkbox" name='yzqxlxcheck'
+								value="6;M"><span>6M</span></li>
+							<li class=""><input type="checkbox" name='yzqxlxcheck'
+								value="1;Y"><span>1Y</span></li>
+							<li class=""><input type="checkbox" name='yzqxlxcheck'
+								value="3;Y"><span>3Y</span></li>
+							<li class=""><input type="checkbox" name='yzqxlxcheck'
+								value="5;Y"><span>5Y</span></li>
+							<li class=""><input type="checkbox" id="yzqxlxcheckAll"><span>Select All <!-- 全选 --></span></li>
+						</ul>
+					</div>
+				</div>
+				<button onclick="searchYZ_Click()" class="yzButton"
+					style="padding-right: 0px, marggent-right:0px; float: right;">
+					Search
+					<!-- 查询 -->
+				</button>
+			</div>
+			<div id="dcqxPar" style="display: none; padding-top: 4px;height: 22px" align="left">
+				<button onclick="searchYZ_Click()" class="yzButton"
+					style="padding-right: 0px, marggent-right:0px; float: right;">
+					Search
+					<!-- 查询 -->
+				</button>
+			</div>
+			<div id="hgpzPar" style="display: none; padding-top: 4px;"
+				align="left">
+				<label>Repo Products:
+					<!-- 回购品种： --></label>
+				<div class="select_checkBox1">
+					<div class="chartQuota1" onclick="hgpzParOnClick()">
+						<p>
+							<a href="javascript:;" hidefocus="true" title=""><span
+								id="yzhgpzyxx" style="white-space: nowrap;">not selected <!-- 未选中 --></span> <b></b> </a> <img
+								src="/cbweb-mn/statics/images/arrows.png" id="arrows">
+						</p>
+					</div>
+					<br>
+					<div class="chartOptionsFlowTrend1">
+						<ul id="hgpzUl">
+						</ul>
+					</div>
+				</div>
+				<button onclick="searchYZ_Click()" class="yzButton"
+					style="padding-right: 0px, marggent-right:0px; float: right;">
+					Search
+					<!-- 查询 -->
+				</button>
+			</div>
+
+			<div id="shiborPar" style="display: none; padding-top: 4px;"
+				align="left">
+				<label>Shibor Rate:
+					<!-- shibor类型： --></label>
+				<div class="select_checkBox1">
+					<div class="chartQuota1" onclick="shiborParOnClick()">
+						<p>
+							<a href="javascript:;" hidefocus="true" title=""><span
+								id="yzshiboryxx" style="white-space: nowrap;">not selected <!-- 未选中 --></span> <b></b> </a> <img
+								src="/cbweb-mn/statics/images/arrows.png" id="arrows">
+						</p>
+					</div>
+					<br>
+					<div class="chartOptionsFlowTrend1">
+						<ul>
+							<li class=""><input type="checkbox" name='yzshiborcheck'
+								value="gy_shibor"><span>O/S Shibor <!-- 隔夜shibor --></span>
+							</li>
+							<li class=""><input type="checkbox" name='yzshiborcheck'
+								value="7t_shibor"><span>7D Shibor <!-- 7天shibor --></span>
+							</li>
+							<li class=""><input type="checkbox" name='yzshiborcheck'
+								value="14t_shibor"><span>14D Shibor
+									<!-- 14天shibor --></span></li>
+							<li class=""><input type="checkbox" name='yzshiborcheck'
+								value="1y_shibor"><span>1M Shibor <!-- 1月shibor --></span>
+							</li>
+							<li class=""><input type="checkbox" name='yzshiborcheck'
+								value="3y_shibor"><span>3M Shibor <!-- 3月shibor --></span>
+							</li>
+							<li class=""><input type="checkbox" name='yzshiborcheck'
+								value="6y_shibor"><span>6M Shibor <!-- 6月shibor --></span>
+							</li>
+							<li class=""><input type="checkbox" name='yzshiborcheck'
+								value="9y_shibor"><span>9M Shibor <!-- 9月shibor --></span>
+							</li>
+							<li class=""><input type="checkbox" name='yzshiborcheck'
+								value="1n_shibor"><span>1Y Shibor <!-- 1年shibor --></span>
+							</li>
+							<li class=""><input type="checkbox" id="yzshiborcheckAll"><span>Select All
+									<!-- 全选 --></span></li>
+						</ul>
+					</div>
+				</div>
+				<button onclick="searchYZ_Click()" class="yzButton"
+					style="padding-right: 0px, marggent-right:0px; float: right;">
+					Search
+					<!-- 查询 -->
+				</button>
+			</div>
+
+			<div id="pjxPar" style="display: none; padding-top: 3px;"
+				align="left">
+				<label>Moving Average Date:
+					<!-- 移动平均日: --></label> <input id="YzYdpjr" type="text" value="" size="10" />
+				<button onclick="searchYZ_Click()" class="yzButton"
+					style="padding-right: 0px, marggent-right:0px; float: right;">
+					Search
+					<!-- 查询 -->
+				</button>
+			</div>
+		</div>
+		<div style="width: 100%; display: none;" id="txym">
+			<div align="left">
+				<label>Coordinates:
+					<!-- 坐标类型： --></label> <select name="select2" id="zblxXYM"
+					onchange="selectzblx(this.value)">
+					<option value="txy">
+						x-y axis
+						<!-- X-Y坐标 -->
+					</option>
+					<option value="tyz">
+						y-z axis
+						<!-- Y-Z坐标 -->
+					</option>
+					<option value="txym" selected="selected">
+						x-y axis with multiple dates
+						<!-- X-Y坐标多时间点 -->
+					</option>
+					<option value="txyz">
+						x-y-z axis
+						<!-- X-Y-Z坐标 -->
+					</option>
+				</select> <label>Curve Type:
+					<!-- 曲线类型: --></label>
+				<div class="select_checkBox">
+					<div class="chartQuota" onclick="xymQxlxOnClick()">
+						<p>
+							<a href="javascript:;" hidefocus="true" title=""><span
+								id="xymyxx" style="white-space: nowrap;">1 selected <!-- 已选1项 --></span> <b></b> </a>
+							<img src="/cbweb-mn/statics/images/arrows.png" id="arrows">
+						</p>
+
+					</div>
+					<br>
+					<div class="chartOptionsFlowTrend">
+						<ul>
+							<li class=""><input type="checkbox" name='xymcheck'
+								checked="checked" value="0"><span>Yield to Maturity Curve <!-- 到期收益率曲线 --></span>
+							</li>
+							<li class=""><input type="checkbox" name='xymcheck'
+								value="1"><span>Spot Rate Curve
+									<!-- 即期收益率曲线 --></span></li>
+							<li class=""><input type="checkbox" name='xymcheck'
+								value="2"><span>Forward Rate (Spot Rate) Curve
+									<!-- 远期的即期收益率曲线 --></span></li>
+							<li class=""><input type="checkbox" name='xymcheck'
+								value="3"><span>Forward Rate (YTM) Curve
+									<!-- 远期的到期收益率曲线 --></span></li>
+							<li class=""><input type="checkbox" id="xymcheckAll"><span>Select All
+									<!-- 全选 --></span></li>
+						</ul>
+					</div>
+				</div>
+				<label>Forward Term:
+					<!-- 远期期限: --></label> <select id="XymyqqxN" onchange="selectOrDisabled()">
+					<option value="N">
+						N
+						<!-- N -->
+					</option>
+					<option value="1">
+						1
+						<!-- 1 -->
+					</option>
+					<option value="2">
+						2
+						<!-- 2 -->
+					</option>
+					<option value="3">
+						3
+						<!-- 3 -->
+					</option>
+					<option value="4">
+						4
+						<!-- 4 -->
+					</option>
+					<option value="5">
+						5
+						<!-- 5 -->
+					</option>
+				</select> <select id="XymyqqxK" onchange="selectOrDisabled()">
+					<option value="K">
+						K
+						<!-- K -->
+					</option>
+					<option value="1">
+						1
+						<!-- 1 -->
+					</option>
+					<option value="2">
+						2
+						<!-- 2 -->
+					</option>
+					<option value="3">
+						3
+						<!-- 3 -->
+					</option>
+					<option value="4">
+						4
+						<!-- 4 -->
+					</option>
+					<option value="5">
+						5
+						<!-- 5 -->
+					</option>
+				</select>
+			</div>
+			<div style="padding-top: 3px;" align="left">
+				
+					
+						<label>Date1 :
+							<!-- 日期1 --></label>
+						<input id="startDate1" type="text" style="width: 80px;"
+							class="date" value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+									 ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('startDate1'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+
+						<label>Date2 :
+							<!-- 日期2 --></label>
+						<input name="startDate" id="startDate2" type="text"
+							style="width: 80px" class="date" value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+									 ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('startDate2'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+
+						<label>Date3 :
+							<!-- 日期3 --></label>
+						<input name="startDate" id="startDate3" type="text"
+							style="width: 80px" class="date" value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+							 ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('startDate3'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+					
+					
+				
+				<button onclick="searchXY_Click(1)" id="xymButton"
+					style="padding-right: 0px, marggent-right:0px;">
+					Search
+					<!-- 查询 -->
+				</button>
+			</div>
+			<div style="padding-top: 3px;" align="left">
+
+				
+					
+						<label>Date4 :
+							<!-- 日期4 --></label>
+						<input name="startDate" id="startDate4" type="text"
+							style="width: 80px;" class="date" value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+									 ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('startDate4'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+
+						<label>Date5 :
+							<!-- 日期5 --></label>
+						<input name="startDate" id="startDate5" type="text"
+							style="width: 80px" class="date" value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+									 ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('startDate5'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+
+						<label>Date6 :
+							<!-- 日期6 --></label>
+						<input name="startDate" id="startDate6" type="text"
+							style="width: 80px" class="date" value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+							 ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('startDate6'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+
+					
+					
+				
+				<button onclick="clear_click()"
+					style="padding-right: 0px, marggent-right:0px">
+					Clear Dates
+					<!-- 清空时间点 -->
+				</button>
+			</div>
+		</div>
+		<div style="width: 100%; display: none" id="txyz">
+			<div align="left">
+				<label>Coordinates:
+					<!-- 坐标类型： --></label> <select name="select2" id="zblxXYZ"
+					onchange="selectzblx(this.value)">
+					<option value="txy">
+						x-y axis
+						<!-- X-Y坐标 -->
+					</option>
+					<option value="tyz">
+						y-z axis
+						<!-- Y-Z坐标 -->
+					</option>
+					<option value="txym">
+						x-y axis with multiple dates
+						<!-- X-Y坐标多时间点 -->
+					</option>
+					<option value="txyz" selected="selected">
+						x-y-z axis
+						<!-- X-Y-Z坐标 -->
+					</option>
+				</select> <label>Curve Type:
+					<!-- 曲线类型: --></label>
+				<div class="select_checkBox">
+					<div class="chartQuota" onclick="xyzQxlxOnClick()">
+						<p>
+							<a href="javascript:;" hidefocus="true" title=""><span
+								id="xyzyxx" style="white-space: nowrap;">1 selected <!-- 已选1项 --></span> <b></b> </a>
+							<img src="/cbweb-mn/statics/images/arrows.png" id="arrows"></img>
+						</p>
+
+					</div>
+					<br>
+					<div class="chartOptionsFlowTrend">
+						<ul>
+							<li class=""><input type="checkbox" name='xyzcheck'
+								checked="checked" value="0"><span>Yield to Maturity Curve <!-- 到期收益率曲线 --></span>
+							</li>
+							<li class=""><input type="checkbox" name='xyzcheck'
+								value="1"><span>Spot Rate Curve <!-- 即期收益率曲线 --></span>
+							</li>
+							<li class=""><input type="checkbox" name='xyzcheck'
+								value="2"><span>Forward Rate (Spot Rate) Curve <!-- 远期的即期收益率曲线 --></span>
+							</li>
+							<li class=""><input type="checkbox" name='xyzcheck'
+								value="3"><span>Forward Rate (YTM) Curve <!-- 远期的到期收益率曲线 --></span>
+							</li>
+							<li class=""><input type="checkbox" id="xyzcheckAll"><span>Select All <!-- 全选 --></span></li>
+						</ul>
+					</div>
+				</div>
+				<label>Forward Term:
+					<!-- 远期期限: --></label> <select id="XyzyqqxN" onchange="selectOrDisabled()">
+					<option value="N">
+						N
+						<!-- N -->
+					</option>
+					<option value="1">
+						1
+						<!-- 1 -->
+					</option>
+					<option value="2">
+						2
+						<!-- 2 -->
+					</option>
+					<option value="3">
+						3
+						<!-- 3 -->
+					</option>
+					<option value="4">
+						4
+						<!-- 4 -->
+					</option>
+					<option value="5">
+						5
+						<!-- 5 -->
+					</option>
+				</select> <select id="XyzyqqxK" onchange="selectOrDisabled()">
+					<option value="K">
+						K
+						<!-- K -->
+					</option>
+					<option value="1">
+						1
+						<!-- 1 -->
+					</option>
+					<option value="2">
+						2
+						<!-- 2 -->
+					</option>
+					<option value="3">
+						3
+						<!-- 3 -->
+					</option>
+					<option value="4">
+						4
+						<!-- 4 -->
+					</option>
+					<option value="5">
+						5
+						<!-- 5 -->
+					</option>
+				</select>
+			</div>
+			<div style="padding-top: 3px;" align="left">
+				
+					
+						<label>Date From:
+							<!-- 时间段： --></label>
+						<input name="startDate" id="XyzstartDate" type="text"
+							style="width: 80px" class="date" value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+									 ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('XyzstartDate'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<label>To:
+							<!-- 到： --></label>
+						<input id="XyzendDate" type="text" style="width: 80px"
+							class="date" value=""
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd',isShowClear:false
+							 ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+						<img id='img_date'
+							src="/cbweb-mn/statics/My97DatePicker/skin/datePicker.gif"
+							align="absmiddle"
+							onclick="WdatePicker({el:$dp.$('XyzendDate'),isShowClear:false ,isShowToday:true,isShowOK:false,readOnly:true,lang:'en'});" />
+					
+					
+				
+				<button onclick="xyzClick_query()" id="xyzButton"
+					style="padding-right: 0px, marggent-right:0px; float: right;">
+					Search
+					<!-- 查询 -->
+				</button>
+			</div>
+		</div>
+		
+		<div style="width: 100%;height: 20px">
+		    <div id="xyzwait" style="position: absolute;font-size: 12px;padding-left: 300px;display: none;">The system is busy.Please wait... </div>
+		</div>
+		
+		<div style="display: none; width: 100%; height: 620px;" align="center" id="xyz" class="xyz">
+			<svg id="svg_my" version="1.1"> </svg>
+		</div>
+
+		<div id="container" class="container" style="height: 480px; float: none" align="left"></div>
+		
+		<div id="showAll"
+			style="position: relative; top: -370px; display: none; margin-right: 10px; float: right;">
+			<button onclick="showAll()"
+				style="background-color: transparent; outline: none; border: none;"
+				onmouseover="this.style.backgroundColor='#b2e1ff'"
+				onmouseout="this.style.backgroundColor='#FFFFFF'">Show All</button>
+		</div>
+
+		<div id="dataTable" style=" outline-width: 20px;background-color: #FFFFFF;height: 122px;overflow-y: auto;width: 100%;margin-top: 2px">
+			<table id="table1" border="0" cellspacing="1" cellpadding="0" style="width: 100%; height: 100%;" class="table">
+			<thead class="fixedThead" style="display: block;width: 100%;">
+			   <tr class="tableHeadTr" style="height: 24px; font-size: 12px; font-weight: bold;">
+					<td align="center">Colour <!-- 颜色 --></td>
+					<td  align="center" style="width: 70%">Curve Name <!-- 曲线名称 --></td>
+					<td  align="center" style="width: 12%">Maturity(Yrs) <!-- 待偿期(年) --></td>
+					<td  align="center" style="width: 12%">Yield(%)  <!-- 收益率 --></td>
+				</tr>
+			</thead>
+			<tbody class="scrollTbody" style=" display: block; height: 97px; overflow-y: auto; width: 100%;">
+				<tr id="tr0" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="color0" style="width: 6%"><div id="div0" class="colorDiv"></div></td>
+					<td id="qxmc0" align="left" class="tdl" style="width: 70%"></td>
+					<td id="dcq0" align="center" style="width: 12%"></td>
+					<td id="syl0" align="center" style="width: 12%"></td>
+				</tr>
+				<tr id="tr1" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="color1"><div id="div1" class="colorDiv"></div></td>
+					<td id="qxmc1" align="left" class="tdl"></td>
+					<td id="dcq1" align="center"></td>
+					<td id="syl1" align="center"></td>
+				</tr>
+				<tr id="tr2" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="color2"><div id="div2" class="colorDiv"></div></td>
+					<td id="qxmc2" align="left" class="tdl"></td>
+					<td id="dcq2" align="center"></td>
+					<td id="syl2" align="center"></td>
+				</tr>
+				<tr id="tr3" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="color3"><div id="div3" class="colorDiv"></div></td>
+					<td id="qxmc3" align="left" class="tdl"></td>
+					<td id="dcq3" align="center"></td>
+					<td id="syl3" align="center"></td>
+				</tr>
+			</tbody>
+			</table>
+		</div>
+
+		
+		<div id="yzTable" style="display: none;background-color: #FFFFFF;height: 122px;overflow-y: auto;width: 100%;margin-top: 2px">
+			<table border="0" cellspacing="1" cellpadding="0" id="yzTable1" class="table">
+				<thead class="fixedThead" style="display: block;width: 100%;">
+			 	<tr class="tableHeadTr"
+					style="height: 24px; font-size: 12px; font-weight: bold;">
+					<td id="yzcolor" align="center">Colour <!-- 颜色 --></td>
+					<td id="yzqxmc" align="center" style="width: 70%">Curve Name <!-- 曲线名称 --></td>
+					<td id="yzdata" align="center" style="width: 12%">Date <!-- 日期 --></td>
+					<td id="yzsyl" align="center" style="width: 12%">Yield(%)  <!-- 收益率 --></td>
+				</tr> 
+				</thead>
+				<tbody class="scrollTbody" style=" display: block; height: 97px; overflow-y: auto; width: 100%;">
+				<tr id="tr0" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="yzcolor0" ><div id="yzdiv0"></div></td>
+					<td id="yzqxmc0" align="left" class="tdl" style="width: 70%">&nbsp;</td>
+					<td id="yzdata0" align="center" style="width: 12%">&nbsp;</td>
+					<td id="yzsyl0" align="center" style="width: 12%">&nbsp;</td>
+				</tr>
+				<tr id="tr1" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="yzcolor1"><div id="yzdiv1"></div></td>
+					<td id="yzqxmc1" align="left" class="tdl">&nbsp;</td>
+					<td id="yzdata1" align="center">&nbsp;</td>
+					<td id="yzsyl1" align="center">&nbsp;</td>
+				</tr>
+				<tr id="tr2" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="yzcolor2"><div id="yzdiv2"></div></td>
+					<td id="yzqxmc2" align="left" class="tdl">&nbsp;</td>
+					<td id="yzdata2" align="center">&nbsp;</td>
+					<td id="yzsyl2" align="center">&nbsp;</td>
+				</tr>
+				<tr id="tr3" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="yzcolor3"><div id="yzdiv3"></div></td>
+					<td id="yzqxmc3" align="left" class="tdl">&nbsp;</td>
+					<td id="yzdata3" align="center">&nbsp;</td>
+					<td id="yzsyl3" align="center">&nbsp;</td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+		
+		<div id="xymTable" style="display: none;background-color: #FFFFFF;height: 122px;overflow-y: auto;width: 100%;margin-top: 2px">
+			<table id="xymTable1" border="0" cellspacing="1" cellpadding="0" class="table">
+			<thead class="fixedThead" style="display: block;width: 100%;">
+				<tr class="tableHeadTr" align="center" style="height: 24px; font-size: 12px; font-weight: bold;">
+					<td id="xymcolor">Colour <!-- 颜色 --></td>
+					<td id="xymdata" style="width: 26%">Date <!-- 日期 --></td>
+					<td id="xymdcqn" style="width: 40%">Maturity(Yrs) <!-- 待偿期(年) --></td>
+					<td id="xymsyl" style="width:24% ">Yield(%) <!-- 收益率(%) --></td>
+				</tr> 
+			</thead>
+			<tbody class="scrollTbody" style=" display: block; height: 97px; overflow-y: auto; width: 100%;">
+				<tr id="tr0" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="xymcolor0" style="width: 10%"><div id="xymdiv0"></div></td>
+					<td id="xymdata0" align="left" class="tdl" style="width: 26%">&nbsp;</td>
+					<td id="xymdcqn0" align="left" class="tdl" style="width: 40%">&nbsp;</td>
+					<td id="xymsyl0" align="left" class="tdl" style="width: 24%">&nbsp;</td>
+				</tr>
+				<tr id="tr1" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="xymcolor1"><div id="xymdiv1"></div></td>
+					<td id="xymdata1" align="left" class="tdl">&nbsp;</td>
+					<td id="xymdcqn1" align="left" class="tdl">&nbsp;</td>
+					<td id="xymsyl1" align="left" class="tdl">&nbsp;</td>
+				</tr>
+				<tr id="tr2" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="xymcolor2"><div id="xymdiv2"></div></td>
+					<td id="xymdata2" align="left" class="tdl">&nbsp;</td>
+					<td id="xymdcqn2" align="left" class="tdl">&nbsp;</td>
+					<td id="xymsyl2" align="left" class="tdl">&nbsp;</td>
+				</tr>
+				<tr id="tr3" class="tableTr" style="height: 24px; font-size: 12px;">
+					<td id="xymcolor3"><div id="xymdiv3"></div></td>
+					<td id="xymdata3" align="left" class="tdl">&nbsp;</td>
+					<td id="xymdcqn3" align="left" class="tdl">&nbsp;</td>
+					<td id="xymsyl3" align="left" class="tdl">&nbsp;</td>
+				</tr>
+			 </tbody>
+		  </table>
+	    </div>
+
+
+		<div id="splashes" align="center">
+			<div id="legendScd"
+				style="float: left; font-size: 12px; font-family: 宋体; height: 20px">
+				<table>
+					<tr>
+						<td><div id="sbbjColor"
+                                 style="width: 10px; height: 10px; background-color: #800000"></div>
+                        </td>
+                        <td>Bid-Ask Price
+                            <!-- 双边报价数据 --></td>
+						<td><div id="jsjColor"
+                                 style="width: 10px; height: 10px; background-color: #008080"></div>
+                        </td>
+                        <td>Inter-bank Settlement Price
+                            <!-- 银行间结算价 --></td>
+						<td><div id="gtjColor"
+                                 style="width: 10px; height: 10px; background-color: #d2691e"></div>
+                        </td>
+                        <td>OTC Price <!-- 柜台价 --></td>
+						<td><div id="jysColor"
+                                 style="width: 10px; height: 10px; background-color: #a52a2a"></div>
+                        </td>
+                        <td>Exchange Price <!-- 交易所 --></td>
+						<td><div id="gzzzColor"
+                                 style="width: 10px; height: 10px; background-color: #696969"></div>
+                        </td>
+                        <td>Market Members’ Middle Valuation
+                            <!-- 估值中值 --></td>
+					</tr>
+				</table>
+			</div>
+			<div id="udud"
+				style="float: left; font-size: 12px; font-family: 宋体; height: 20px;">
+				<table>
+					<tr>
+						<td>Large Positive Bias(out of picture) <!-- 上抛 --></td>
+						<td id="upThrow"></td>
+						<td>Large Negative Bias(out of picture) <!-- 下抛 --></td>
+						<td id="downThrow"></td>
+						<td>Positive Bias 
+							<!-- 上偏 --></td>
+						<td id="upOffset"></td>
+						<td>Negative Bias
+							<!-- 下偏 --></td>
+						<td id="downOffset"></td>
+					</tr>
+				</table>
+			</div>
+
+			<div id="legendCygz"
+				style="float: left; font-size: 12px; font-family: 宋体; height: 20px">
+				<table id="cygzTable">
+
+				</table>
+				<!-- 会出现很多的商行 需要动态显示 -->
+			</div>
+		</div>
+		<div id="myMenu1">
+			<ul style="width: 200px">
+				<li id="txzb" class="txzb">Graphic index
+					<!-- 图形指标 --></li>
+				<li id="sctp">Generate picture
+					<!-- 生成图片 --></li>
+			</ul>
+		</div>
+		<div id="myMenu2" style="display: none;">
+			<ul style="width: 200px">
+				<li id="sctp">Generate picture
+					<!-- 生成图片 --></li>
+			</ul>
+		</div>
+		<div class="overlay" id="spm" style="display: none;"></div>
+		<!-- 将弹出层下面的页面变成不可操作状态，成半透明状态  -->
+		<div class="Popup" style="display: none">
+			<!-- 隐藏div  -->
+			<div class="Popup_top">
+				<img alt="关闭" src="/cbweb-mn/statics/images/close.png" class="Close" />
+			</div>
+			<div class="Popup_cen">
+				<div style="border: 2px; min-width:400px;overflow-x:auto;overflow-y:hidden">
+					<select id="zsqxmc" multiple="multiple"
+						style="min-width:400px;height: 400px; overflow: auto;" size="50px">
+
+					</select>
+				</div>
+				<button onClick="right_click(1)">
+					Display by the right axis
+					<!-- 右轴展示 -->
+				</button>
+				<button onClick="regain_click(this)">
+					Default
+					<!-- 恢复默认 -->
+				</button>
+			</div>
+		</div>
+	</div>
+</body>
+</html></div>
+				
+				<div class="note">
+					<div class="notet1">Legislation</div>
+					<div class="notet2" align="left">Any Institution or Individual who intends to use ChinaBond Pricing Data Products to develop products, or use index data as benchmark, as well as to develop the passive investment products, ETF products and derivatives, shall apply to ChinaBond Pricing Center Co., Ltd. separately in writing.Contact information: 010-88170470/0475/dataservice@chinabond.com.cn&nbsp;</div>
+				</div>
+				
+				<div class="note">
+					<div class="notet1">Instructions</div>
+					<div class="notet2" align="left">1.Yield Curve: 86-10-88170630/0641/0626/4538  Quality Control:  86-21-60813561,86-21-60813562,86-10-88174536,86-10-88174551,86-10-88174712
+2.For more details please visit ChinaBond Dr.Quant, ChinaBond datagate and authorized data vendors.
+3.Internet Explorer 11 or Google Chrome is recommended.&nbsp;</div>
+				</div>
+
+				<!--表格-->
+				<div id="detailFrame" align="center">
+
+				</div>
+			</div>
+			<!--登录中间结束-->
+		</div>
+	  </div>
+	</div>
+	<div class="clear"></div>
+	<div class="MNInfo" id="MNInfo">
+		<font color="red"></font>
+	</div>
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <script type="text/javascript">
+        var ctx="/cbweb-mn";
+        var ctxStatics="/cbweb-mn/statics";
+ </script>
+
+
+
+    <!--内容部分-->
+    <div class="foot" id="foot">
+	    <!-- 地址：北京市西城区金融大街10号 邮编：100033 网站编辑：010-88170605 -->Address: No.10, Finance Street, Xicheng District, Beijing, P.R.C Zip Code: 100033 Web Editor: 86-10-88170605<br />
+	    <!-- 中央国债登记结算有限责任公司 版权所有 未经允许 请勿转载 1998-2013 京ICP证030355号 -->CHINA CENTRAL DEPOSITORY & CLEARING CO., LTD.Copyright ©1998-2013.京ICP证030355号 
+    </div>
+    <!--底部部分-->
+</body>
+</html>
