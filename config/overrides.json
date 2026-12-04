@@ -1,0 +1,4 @@
+{
+  "_note": "Hand-verified policy-rate changes from official press releases, used only when the official current rate is newer than the BIS daily series. Each entry cites its source.",
+  "rbi": [{"date":"2026-12-04","from":5.5,"to":6.0,"url":"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116","note":"MPC raised the policy repo rate by 50 bp to 6.00% (Resolution, 2–4 Dec 2026)"}]
+}

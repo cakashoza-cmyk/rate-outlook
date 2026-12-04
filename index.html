@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate Outlook: what markets price for 10 central banks</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231f4e79%27/%3E%3Cpath d=%27M5 22l7-8 5 4 10-11%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<meta name="description" content="Policy rates, next meetings and market-implied rate paths for 10 central banks, from free official data. Educational, not investment advice.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Rate Outlook</h1>
+  <p class="sub">What markets already price for 10 central banks, from free official data. No forecasts are made here.</p>
+  <p class="meta" id="meta">Loading…</p>
+</header>
+<main>
+  <section id="overview">
+    <h2>World overview</h2>
+    <p class="hint">Tap a column to sort, tap a bank for details. <span class="tag true">Implied</span> = from futures/OIS. <span class="tag proxy">Proxy</span> = bond/bill yield minus overnight rate (includes term premium). <span class="tag none">None</span> = no sound free measure.</p>
+    <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+  <section id="detail" hidden></section>
+  <section id="track">
+    <h2>Track record</h2>
+    <div id="trackbody"></div>
+  </section>
+  <section id="method">
+    <h2>Method and sources</h2>
+    <ul>
+      <li><b>Policy rate and last change:</b> official central bank data (Fed via FRED/NY Fed, ECB Data Portal, BoE database, Bank of Canada Valet, RBA table F1, SNB data portal, RBI homepage). BoJ, PBoC and RBNZ come from the BIS central bank policy rate dataset. "Last change" is the effective date in that series. If an official rate is newer than the series, a hand-checked press release is cited.</li>
+      <li><b>Next meeting:</b> transcribed from each bank's official calendar page (link and check date shown). PBoC has no decision calendar, so the monthly 1-year LPR fixing (20th, moved off weekends) is shown instead.</li>
+      <li><b>True implied:</b> UK uses the Bank of England's daily OIS forward curve (the next-meeting figure is the forward rate about a month after the meeting minus SONIA; 12m is the 12-month forward minus SONIA). Australia's next-meeting figure uses ASX's published probability from 30-day interbank cash-rate futures (probability × move size).</li>
+      <li><b>Proxy:</b> short government bill/bond yield minus the overnight rate (EFFR, €STR, TONA, CORRA, repo for India). A positive spread leans toward hikes, a negative one toward cuts. It also contains term premium, credit and liquidity effects, so treat it as direction, not a precise number. The 12m figure uses the 1-year yield (2-year if no 1-year).</li>
+      <li><b>Lean label:</b> for true-implied (OIS) rows: 12m forward ≥ +15 bp = "Hikes priced", ≤ −15 bp = "Cuts priced", else "Roughly on hold". For proxy rows the spread contains term premium and auction-timing effects and tends to look like hikes, so a "Proxy lean" is shown only when the 12m spread is beyond ±25 bp; otherwise "No clear signal". If the yields are older than the latest policy change (e.g. RBI T-bill auctions before the 4 Dec hike), the row carries a warning. Fixed rules, not judgement.</li>
+      <li><b>Context:</b> CPI % y/y (BLS, Eurostat, ONS, SNB/FSO, else OECD), GDP real % y/y (OECD QNA, Eurostat). Real policy rate = policy rate minus latest CPI y/y (ex-post).</li>
+      <li><b>Track record:</b> a snapshot is saved every day. After each meeting, the last pre-meeting snapshot is compared with the actual move. Until meetings have been scored, it shows "Insufficient data".</li>
+      <li><b>Gaps</b> are shown as Unknown, never as zero. No source behind a login, paywall or captcha is used, and no rate limit is bypassed.</li>
+    </ul>
+  </section>
+  <p class="disclaimer"><b>Educational only. Not investment, trading or lending advice.</b> Market-implied paths change daily and are often wrong. Data can be delayed or revised; check the linked official source before relying on any number.</p>
+</main>
+<footer>Data refreshes daily via GitHub Actions. <a href="https://github.com/cakashoza-cmyk/rate-outlook">Source code and data</a>.</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "fed":  {"text":"2% (PCE price index; CPI shown here as context)","mid":2.0,"url":"https://www.federalreserve.gov/faqs/economy_14400.htm"},
+  "ecb":  {"text":"2% (HICP, symmetric, medium term)","mid":2.0,"url":"https://www.ecb.europa.eu/mopo/strategy/html/index.en.html"},
+  "boe":  {"text":"2% (CPI)","mid":2.0,"url":"https://www.bankofengland.co.uk/monetary-policy/inflation"},
+  "boj":  {"text":"2% (CPI)","mid":2.0,"url":"https://www.boj.or.jp/en/mopo/outline/qqe.htm"},
+  "pboc": {"text":"No statutory target; annual government CPI goal set in the Government Work Report","mid":null,"url":"http://www.pbc.gov.cn/en/3688066/index.html"},
+  "rbi":  {"text":"4% CPI, tolerance band 2–6%","mid":4.0,"url":"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=163"},
+  "boc":  {"text":"2% CPI, midpoint of 1–3% range","mid":2.0,"url":"https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/"},
+  "rba":  {"text":"2–3% CPI (midpoint 2.5%)","mid":2.5,"url":"https://www.rba.gov.au/inflation/inflation-target.html"},
+  "snb":  {"text":"Price stability: CPI below 2%","mid":null,"url":"https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/strategy"},
+  "rbnz": {"text":"1–3% CPI, focus on 2% midpoint","mid":2.0,"url":"https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/monetary-policy-framework"}
+}

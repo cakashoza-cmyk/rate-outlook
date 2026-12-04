@@ -1,9 +1,0 @@
-name: probe
-on: workflow_dispatch
-jobs:
-  p:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          for u in "https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv" "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv" "https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/statistics/series/b/b2/hb2-daily.xlsx" "https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/statistics/series/b/b2/hb2-daily-1999-2025.xlsx" "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU" "https://www.asx.com.au/content/dam/asx/data/market_exp.csv" "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/shibor/shibor.json" "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/USA" "https://www.rbi.org.in/" "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.US?startPeriod=2026-11-01&format=csv"; do
-            curl -s -L -A "Mozilla/5.0 (compatible; rate-outlook/1.0; +https://github.com/cakashoza-cmyk/rate-outlook)" -o out.bin -w "%{http_code} %{size_download} $u\n" --max-time 60 "$u"; head -c 200 out.bin | tr -d '\r' | head -3; echo; done

@@ -1,0 +1,1035 @@
+{
+ "generated_utc": "2026-12-04T12:24Z",
+ "banks": [
+  {
+   "id": "fed",
+   "name": "Federal Reserve",
+   "country": "United States",
+   "currency": "USD",
+   "bis_area": "US",
+   "policy": {
+    "value": 4.0,
+    "label": "upper bound",
+    "as_of": "2026-12-03",
+    "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
+    "url": "https://fred.stlouisfed.org/series/DFEDTARU",
+    "last_change": {
+     "date": "2026-09-17",
+     "from": 3.75,
+     "to": 4.0,
+     "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
+     "url": "https://fred.stlouisfed.org/series/DFEDTARU"
+    },
+    "range": [
+     3.75,
+     4.0
+    ]
+   },
+   "meetings": {
+    "next": [
+     "2026-12-09",
+     "2027-01-27",
+     "2027-03-17"
+    ],
+    "label": "FOMC (decision on final day)",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "checked": "2026-12-04",
+    "status": "ok"
+   },
+   "market": {
+    "method": "proxy",
+    "overnight": {
+     "value": 3.89,
+     "as_of": "2026-12-02",
+     "source": "EFFR, NY Fed",
+     "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json"
+    },
+    "tenors": [
+     {
+      "tenor": "3m",
+      "yield": 4.34,
+      "as_of": "2026-12-03",
+      "source": "US Treasury par yield curve (CMT)",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "spread_bp": 45
+     },
+     {
+      "tenor": "6m",
+      "yield": 4.52,
+      "as_of": "2026-12-03",
+      "source": "US Treasury par yield curve (CMT)",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "spread_bp": 63
+     },
+     {
+      "tenor": "1y",
+      "yield": 4.71,
+      "as_of": "2026-12-03",
+      "source": "US Treasury par yield curve (CMT)",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "spread_bp": 82
+     },
+     {
+      "tenor": "2y",
+      "yield": 4.86,
+      "as_of": "2026-12-03",
+      "source": "US Treasury par yield curve (CMT)",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+      "spread_bp": 97
+     }
+    ],
+    "next_bp": null,
+    "next_note": "Not computed: fed funds futures (the true implied path) are not available from a free primary source.",
+    "m12_bp": 82,
+    "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
+    "lean": "Proxy lean: Hikes",
+    "notes": [
+     "Treasury bill/note yields minus EFFR. Includes term premium and bill supply effects; CMT yields are bond-equivalent, not OIS."
+    ],
+    "m12_proxy": true,
+    "lean_kind": "proxy",
+    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp"
+   },
+   "macro": {
+    "cpi": {
+     "value": 3.74,
+     "as_of": "2026-09",
+     "source": "BLS CPI-U all items NSA, % y/y (computed)",
+     "url": "https://fred.stlouisfed.org/series/CPIAUCNS (BLS CPI-U, NSA; y/y computed)"
+    },
+    "target": {
+     "text": "2% (PCE price index; CPI shown here as context)",
+     "mid": 2.0,
+     "url": "https://www.federalreserve.gov/faqs/economy_14400.htm"
+    },
+    "cpi_gap": 1.74,
+    "real_rate": {
+     "value": 0.26,
+     "as_of": "2026-09",
+     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
+     "url": ""
+    },
+    "gdp": {
+     "value": 2.29,
+     "as_of": "2026-Q3",
+     "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    }
+   },
+   "history": {
+    "file": "data/history/fed.json"
+   }
+  },
+  {
+   "id": "ecb",
+   "name": "European Central Bank",
+   "country": "Euro area",
+   "currency": "EUR",
+   "bis_area": "XM",
+   "policy": {
+    "value": 2.5,
+    "label": "deposit facility rate",
+    "as_of": "2026-12-04",
+    "source": "ECB Data Portal (deposit facility rate)",
+    "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
+    "last_change": {
+     "date": "2026-09-16",
+     "from": 2.25,
+     "to": 2.5,
+     "source": "ECB Data Portal (deposit facility rate)",
+     "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV"
+    }
+   },
+   "meetings": {
+    "next": [
+     "2026-12-17",
+     "2027-02-04",
+     "2027-03-18"
+    ],
+    "label": "Governing Council monetary policy meeting (Day 2)",
+    "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+    "checked": "2026-12-04",
+    "status": "ok"
+   },
+   "market": {
+    "method": "proxy",
+    "overnight": {
+     "value": 2.445,
+     "as_of": "2026-12-03",
+     "source": "\u20acSTR, ECB",
+     "url": "https://data.ecb.europa.eu/data/datasets/EST"
+    },
+    "tenors": [
+     {
+      "tenor": "3m",
+      "yield": 2.709,
+      "as_of": "2026-12-03",
+      "source": "ECB AAA euro area govt yield curve (spot)",
+      "url": "https://data.ecb.europa.eu/data/datasets/YC",
+      "spread_bp": 26
+     },
+     {
+      "tenor": "6m",
+      "yield": 2.838,
+      "as_of": "2026-12-03",
+      "source": "ECB AAA euro area govt yield curve (spot)",
+      "url": "https://data.ecb.europa.eu/data/datasets/YC",
+      "spread_bp": 39
+     },
+     {
+      "tenor": "1y",
+      "yield": 2.978,
+      "as_of": "2026-12-03",
+      "source": "ECB AAA euro area govt yield curve (spot)",
+      "url": "https://data.ecb.europa.eu/data/datasets/YC",
+      "spread_bp": 53
+     },
+     {
+      "tenor": "2y",
+      "yield": 3.044,
+      "as_of": "2026-12-03",
+      "source": "ECB AAA euro area govt yield curve (spot)",
+      "url": "https://data.ecb.europa.eu/data/datasets/YC",
+      "spread_bp": 60
+     }
+    ],
+    "next_bp": null,
+    "next_note": "Not computed: \u20acSTR futures/OIS are not available from a free primary source.",
+    "m12_bp": 53,
+    "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
+    "lean": "Proxy lean: Hikes",
+    "notes": [
+     "AAA-rated euro govt spot yields minus \u20acSTR. Govt curve trades below OIS (scarcity/safety), so cuts may look larger than priced."
+    ],
+    "m12_proxy": true,
+    "lean_kind": "proxy",
+    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp"
+   },
+   "macro": {
+    "cpi": {
+     "value": 3.7,
+     "as_of": "2026-11",
+     "source": "Eurostat HICP (euro area, % y/y)",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
+    },
+    "target": {
+     "text": "2% (HICP, symmetric, medium term)",
+     "mid": 2.0,
+     "url": "https://www.ecb.europa.eu/mopo/strategy/html/index.en.html"
+    },
+    "cpi_gap": 1.7,
+    "real_rate": {
+     "value": -1.2,
+     "as_of": "2026-11",
+     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
+     "url": ""
+    },
+    "gdp": {
+     "value": 1.3,
+     "as_of": "2026-Q3",
+     "source": "Eurostat (EA20 real GDP, % y/y, SCA)",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table"
+    }
+   },
+   "history": {
+    "file": "data/history/ecb.json"
+   }
+  },
+  {
+   "id": "boe",
+   "name": "Bank of England",
+   "country": "United Kingdom",
+   "currency": "GBP",
+   "bis_area": "GB",
+   "policy": {
+    "value": 4.0,
+    "label": "Bank Rate",
+    "as_of": "2026-12-03",
+    "source": "Bank of England database (Bank Rate, IUDBEDR)",
+    "url": "https://www.bankofengland.co.uk/boeapps/database/",
+    "last_change": {
+     "date": "2026-11-05",
+     "from": 3.75,
+     "to": 4.0,
+     "source": "Bank of England database (Bank Rate, IUDBEDR)",
+     "url": "https://www.bankofengland.co.uk/boeapps/database/"
+    }
+   },
+   "meetings": {
+    "next": [
+     "2026-12-17",
+     "2027-02-04",
+     "2027-03-18"
+    ],
+    "label": "MPC announcement",
+    "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+    "checked": "2026-12-04",
+    "status": "ok"
+   },
+   "market": {
+    "method": "true",
+    "overnight": {
+     "value": 3.9859,
+     "as_of": "2026-12-02",
+     "source": "SONIA, Bank of England (IUDSOIA)",
+     "url": "https://www.bankofengland.co.uk/boeapps/database/"
+    },
+    "tenors": [
+     {
+      "tenor": "3m OIS",
+      "yield": 4.211,
+      "as_of": "2026-12-03",
+      "source": "BoE UK OIS spot curve",
+      "url": "https://www.bankofengland.co.uk/statistics/yield-curves",
+      "spread_bp": 23
+     },
+     {
+      "tenor": "6m OIS",
+      "yield": 4.377,
+      "as_of": "2026-12-03",
+      "source": "BoE UK OIS spot curve",
+      "url": "https://www.bankofengland.co.uk/statistics/yield-curves",
+      "spread_bp": 39
+     },
+     {
+      "tenor": "1y OIS",
+      "yield": 4.6,
+      "as_of": "2026-12-03",
+      "source": "BoE UK OIS spot curve",
+      "url": "https://www.bankofengland.co.uk/statistics/yield-curves",
+      "spread_bp": 61
+     },
+     {
+      "tenor": "2y OIS",
+      "yield": 4.748,
+      "as_of": "2026-12-03",
+      "source": "BoE UK OIS spot curve",
+      "url": "https://www.bankofengland.co.uk/statistics/yield-curves",
+      "spread_bp": 76
+     }
+    ],
+    "next_bp": 17,
+    "next_note": "OIS instantaneous forward at 1m (2026-12-03 curve) minus SONIA. Small term premium possible.",
+    "m12_bp": 93,
+    "m12_note": "OIS forward at 12m minus SONIA (true market-implied, OIS).",
+    "lean": "Hikes priced",
+    "notes": [
+     "UK OIS curve published daily by the Bank of England: a true market-implied path (risk-neutral; may include a small term premium)."
+    ],
+    "lean_kind": "implied",
+    "lean_basis": "12m OIS forward; |move| >= 15 bp"
+   },
+   "macro": {
+    "cpi": {
+     "value": 3.6,
+     "as_of": "2026-10",
+     "source": "ONS CPI annual rate (D7G7)",
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23"
+    },
+    "target": {
+     "text": "2% (CPI)",
+     "mid": 2.0,
+     "url": "https://www.bankofengland.co.uk/monetary-policy/inflation"
+    },
+    "cpi_gap": 1.6,
+    "real_rate": {
+     "value": 0.4,
+     "as_of": "2026-10",
+     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
+     "url": ""
+    },
+    "gdp": {
+     "value": 1.94,
+     "as_of": "2026-Q3",
+     "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    }
+   },
+   "history": {
+    "file": "data/history/boe.json"
+   }
+  },
+  {
+   "id": "boj",
+   "name": "Bank of Japan",
+   "country": "Japan",
+   "currency": "JPY",
+   "bis_area": "JP",
+   "policy": {
+    "value": 1.25,
+    "label": "short-term policy rate",
+    "as_of": "2026-12-01",
+    "source": "BIS central bank policy rates (BoJ policy rate)",
+    "url": "https://data.bis.org/topics/CBPOL",
+    "last_change": {
+     "date": "2026-09-24",
+     "from": 1.0,
+     "to": 1.25,
+     "source": "BIS central bank policy rates (BoJ policy rate)",
+     "url": "https://data.bis.org/topics/CBPOL"
+    }
+   },
+   "meetings": {
+    "next": [
+     "2026-12-18",
+     "2027-01-22",
+     "2027-03-18"
+    ],
+    "label": "Monetary Policy Meeting (final day)",
+    "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+    "checked": "2026-12-04",
+    "status": "ok"
+   },
+   "market": {
+    "method": "proxy",
+    "overnight": {
+     "value": 1.227,
+     "as_of": "2026-12-02",
+     "source": "Uncollateralized overnight call rate (TONA), BoJ",
+     "url": "https://www.stat-search.boj.or.jp/"
+    },
+    "tenors": [
+     {
+      "tenor": "1y",
+      "yield": 1.714,
+      "as_of": "2026-12-03",
+      "source": "Japan MOF JGB interest rates",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
+      "spread_bp": 49
+     },
+     {
+      "tenor": "2y",
+      "yield": 1.862,
+      "as_of": "2026-12-03",
+      "source": "Japan MOF JGB interest rates",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
+      "spread_bp": 64
+     }
+    ],
+    "next_bp": null,
+    "next_note": "Not computed: TONA OIS/futures are not available from a free primary source.",
+    "m12_bp": 49,
+    "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
+    "lean": "Proxy lean: Hikes",
+    "notes": [
+     "JGB 1y/2y yields minus TONA. No sub-1y JGB yields in the free MOF file."
+    ],
+    "m12_proxy": true,
+    "lean_kind": "proxy",
+    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp"
+   },
+   "macro": {
+    "cpi": {
+     "value": null,
+     "reason": "Unknown: Japan CPI is on e-Stat, which needs a registered API key; OECD feed had no Japan rows this run."
+    },
+    "target": {
+     "text": "2% (CPI)",
+     "mid": 2.0,
+     "url": "https://www.boj.or.jp/en/mopo/outline/qqe.htm"
+    },
+    "cpi_gap": null,
+    "real_rate": null,
+    "gdp": {
+     "value": 1.16,
+     "as_of": "2026-Q3",
+     "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    }
+   },
+   "history": {
+    "file": "data/history/boj.json"
+   }
+  },
+  {
+   "id": "pboc",
+   "name": "People's Bank of China",
+   "country": "China",
+   "currency": "CNY",
+   "bis_area": "CN",
+   "policy": {
+    "value": 3.0,
+    "label": "1-year LPR",
+    "as_of": "2026-12-01",
+    "source": "BIS central bank policy rates (China series = 1-year Loan Prime Rate)",
+    "url": "https://data.bis.org/topics/CBPOL",
+    "last_change": {
+     "date": "2025-05-20",
+     "from": 3.1,
+     "to": 3.0,
+     "source": "BIS central bank policy rates (China series = 1-year Loan Prime Rate)",
+     "url": "https://data.bis.org/topics/CBPOL"
+    }
+   },
+   "meetings": {
+    "next": [
+     "2026-12-21",
+     "2027-01-20",
+     "2027-02-22"
+    ],
+    "label": "1-year LPR fixing (published on the 20th of each month, moved for weekends/holidays). Not a scheduled policy meeting; PBoC has no published decision calendar.",
+    "url": "http://www.pbc.gov.cn/en/3688229/3688335/3883798/index.html",
+    "checked": "2026-12-04",
+    "status": "ok"
+   },
+   "market": {
+    "method": "none",
+    "overnight": {
+     "value": 1.255,
+     "as_of": "2026-12-04",
+     "source": "Shibor O/N (CFETS)",
+     "url": "https://www.shibor.org/"
+    },
+    "tenors": [
+     {
+      "tenor": "3m Shibor",
+      "yield": 1.39,
+      "as_of": "2026-12-04",
+      "source": "Shibor (CFETS)",
+      "url": "https://www.shibor.org/",
+      "spread_bp": 14
+     },
+     {
+      "tenor": "6m Shibor",
+      "yield": 1.409,
+      "as_of": "2026-12-04",
+      "source": "Shibor (CFETS)",
+      "url": "https://www.shibor.org/",
+      "spread_bp": 15
+     },
+     {
+      "tenor": "1y Shibor",
+      "yield": 1.429,
+      "as_of": "2026-12-04",
+      "source": "Shibor (CFETS)",
+      "url": "https://www.shibor.org/",
+      "spread_bp": 17
+     }
+    ],
+    "next_bp": null,
+    "next_note": "Not computed: no sound free market-implied measure for PBoC policy moves.",
+    "m12_bp": null,
+    "m12_note": "Not computed. Shibor term spreads are shown as context only (vs Shibor O/N, not vs the LPR).",
+    "lean": "Unknown",
+    "notes": [
+     "PBoC steers mainly via the 7-day reverse repo and liquidity operations; interbank term spreads also reflect liquidity and bank funding, so they are not an implied policy path."
+    ],
+    "lean_kind": "none",
+    "lean_basis": ""
+   },
+   "macro": {
+    "cpi": {
+     "value": 0.7,
+     "as_of": "2026-10",
+     "source": "OECD Prices (national CPI, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    },
+    "target": {
+     "text": "No statutory target; annual government CPI goal set in the Government Work Report",
+     "mid": null,
+     "url": "http://www.pbc.gov.cn/en/3688066/index.html"
+    },
+    "cpi_gap": null,
+    "real_rate": {
+     "value": 2.3,
+     "as_of": "2026-10",
+     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
+     "url": ""
+    },
+    "gdp": {
+     "value": 4.5,
+     "as_of": "2026-Q3",
+     "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    }
+   },
+   "history": {
+    "file": "data/history/pboc.json"
+   }
+  },
+  {
+   "id": "rbi",
+   "name": "Reserve Bank of India",
+   "country": "India",
+   "currency": "INR",
+   "bis_area": "IN",
+   "policy": {
+    "value": 6.0,
+    "label": "policy repo rate",
+    "as_of": "2026-12-04",
+    "source": "RBI homepage, Policy Repo Rate (fetched)",
+    "url": "https://www.rbi.org.in/",
+    "last_change": {
+     "date": "2026-12-04",
+     "from": 5.5,
+     "to": 6.0,
+     "source": "Official press release (hand-verified)",
+     "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+     "note": "MPC raised the policy repo rate by 50 bp to 6.00% (Resolution, 2\u20134 Dec 2026)"
+    }
+   },
+   "meetings": {
+    "next": [
+     "2027-02-05"
+    ],
+    "label": "MPC resolution (final day). FY2027-28 schedule not yet published.",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422",
+    "checked": "2026-12-04",
+    "status": "ok"
+   },
+   "market": {
+    "method": "proxy",
+    "overnight": {
+     "value": "4.30% - 5.70%",
+     "as_of": "2026-12-03",
+     "source": "Call money range, RBI homepage (reference only; spreads use repo)",
+     "url": "https://www.rbi.org.in/"
+    },
+    "tenors": [
+     {
+      "tenor": "91d T-bill",
+      "yield": 6.1081,
+      "as_of": "2026-12-03",
+      "source": "RBI homepage: T-bill cut-off at last auction",
+      "url": "https://www.rbi.org.in/",
+      "spread_bp": 11
+     },
+     {
+      "tenor": "182d T-bill",
+      "yield": 6.6413,
+      "as_of": "2026-12-03",
+      "source": "RBI homepage: T-bill cut-off at last auction",
+      "url": "https://www.rbi.org.in/",
+      "spread_bp": 64
+     },
+     {
+      "tenor": "364d T-bill",
+      "yield": 6.745,
+      "as_of": "2026-12-03",
+      "source": "RBI homepage: T-bill cut-off at last auction",
+      "url": "https://www.rbi.org.in/",
+      "spread_bp": 75
+     }
+    ],
+    "next_bp": null,
+    "next_note": "Not computed: no free primary source for MIBOR OIS.",
+    "m12_bp": 75,
+    "m12_note": "Proxy: 364d T-bill yield minus overnight rate (average over the tenor, includes term premium).",
+    "lean": "Proxy lean: Hikes",
+    "notes": [
+     "T-bill cut-off yields at the last auction minus the repo rate. Auctions can pre-date a policy move, and system liquidity strongly moves T-bill yields."
+    ],
+    "m12_proxy": true,
+    "lean_kind": "proxy",
+    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp",
+    "flag": "Market yields are dated 3 Dec 2026, before the latest policy change on 4 Dec 2026. The spread vs the new rate is not reliable until yields update."
+   },
+   "macro": {
+    "cpi": {
+     "value": 6.09,
+     "as_of": "2026-10",
+     "source": "OECD Prices (national CPI, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    },
+    "target": {
+     "text": "4% CPI, tolerance band 2\u20136%",
+     "mid": 4.0,
+     "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=163"
+    },
+    "cpi_gap": 2.09,
+    "real_rate": {
+     "value": -0.09,
+     "as_of": "2026-10",
+     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
+     "url": ""
+    },
+    "gdp": {
+     "value": 8.08,
+     "as_of": "2026-Q3",
+     "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    }
+   },
+   "history": {
+    "file": "data/history/rbi.json"
+   }
+  },
+  {
+   "id": "boc",
+   "name": "Bank of Canada",
+   "country": "Canada",
+   "currency": "CAD",
+   "bis_area": "CA",
+   "policy": {
+    "value": 2.5,
+    "label": "overnight rate target",
+    "as_of": "2026-12-02",
+    "source": "Bank of Canada Valet (target for the overnight rate, V39079)",
+    "url": "https://www.bankofcanada.ca/valet/docs",
+    "last_change": {
+     "date": "2026-10-29",
+     "from": 2.25,
+     "to": 2.5,
+     "source": "Bank of Canada Valet (target for the overnight rate, V39079)",
+     "url": "https://www.bankofcanada.ca/valet/docs"
+    }
+   },
+   "meetings": {
+    "next": [
+     "2026-12-09",
+     "2027-01-27",
+     "2027-03-03"
+    ],
+    "label": "Interest rate announcement",
+    "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+    "checked": "2026-12-04",
+    "status": "ok"
+   },
+   "market": {
+    "method": "proxy",
+    "overnight": {
+     "value": 2.55,
+     "as_of": "2026-12-02",
+     "source": "CORRA, Bank of Canada",
+     "url": "https://www.bankofcanada.ca/valet/docs"
+    },
+    "tenors": [
+     {
+      "tenor": "3m",
+      "yield": 2.69,
+      "as_of": "2026-11-25",
+      "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
+      "url": "https://www.bankofcanada.ca/valet/docs",
+      "spread_bp": 14
+     },
+     {
+      "tenor": "6m",
+      "yield": 2.99,
+      "as_of": "2026-11-25",
+      "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
+      "url": "https://www.bankofcanada.ca/valet/docs",
+      "spread_bp": 44
+     },
+     {
+      "tenor": "1y",
+      "yield": 3.06,
+      "as_of": "2026-11-25",
+      "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
+      "url": "https://www.bankofcanada.ca/valet/docs",
+      "spread_bp": 51
+     },
+     {
+      "tenor": "2y",
+      "yield": 3.44,
+      "as_of": "2026-12-02",
+      "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
+      "url": "https://www.bankofcanada.ca/valet/docs",
+      "spread_bp": 89
+     }
+    ],
+    "next_bp": null,
+    "next_note": "Not computed: CORRA futures (CRA) are not available from a free primary source.",
+    "m12_bp": 51,
+    "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
+    "lean": "Proxy lean: Hikes",
+    "notes": [
+     "Government of Canada T-bill/2y yields minus CORRA. T-bill yields are weekly observations."
+    ],
+    "m12_proxy": true,
+    "lean_kind": "proxy",
+    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp"
+   },
+   "macro": {
+    "cpi": {
+     "value": 3.09,
+     "as_of": "2026-10",
+     "source": "OECD Prices (national CPI, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    },
+    "target": {
+     "text": "2% CPI, midpoint of 1\u20133% range",
+     "mid": 2.0,
+     "url": "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/"
+    },
+    "cpi_gap": 1.09,
+    "real_rate": {
+     "value": -0.59,
+     "as_of": "2026-10",
+     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
+     "url": ""
+    },
+    "gdp": {
+     "value": 1.62,
+     "as_of": "2026-Q3",
+     "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    }
+   },
+   "history": {
+    "file": "data/history/boc.json"
+   }
+  },
+  {
+   "id": "rba",
+   "name": "Reserve Bank of Australia",
+   "country": "Australia",
+   "currency": "AUD",
+   "bis_area": "AU",
+   "policy": {
+    "value": 4.85,
+    "label": "cash rate target",
+    "as_of": "2026-12-03",
+    "source": "RBA statistical table F1 (cash rate target, daily)",
+    "url": "https://www.rba.gov.au/statistics/tables/#interest-rates",
+    "last_change": {
+     "date": "2026-11-04",
+     "from": 4.6,
+     "to": 4.85,
+     "source": "RBA statistical table F1 (cash rate target, daily)",
+     "url": "https://www.rba.gov.au/statistics/tables/#interest-rates"
+    }
+   },
+   "meetings": {
+    "next": [
+     "2026-12-08",
+     "2027-02-09",
+     "2027-03-23"
+    ],
+    "label": "Monetary Policy Board (decision on day 2)",
+    "url": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
+    "checked": "2026-12-04",
+    "status": "ok"
+   },
+   "market": {
+    "method": "true",
+    "overnight": {
+     "value": 4.85,
+     "as_of": "2026-12-03",
+     "source": "Interbank overnight cash rate, RBA F1",
+     "url": "https://www.rba.gov.au/statistics/tables/csv/f1-data.csv"
+    },
+    "tenors": [
+     {
+      "tenor": "2y",
+      "yield": 4.668,
+      "as_of": "2026-12-02",
+      "source": "RBA F2 (Australian Government 2-year bond)",
+      "url": "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv",
+      "spread_bp": -18
+     }
+    ],
+    "next_bp": -0.8,
+    "next_note": "ASX: 3% probability of a move to 4.60% at the next meeting (settlement 2026-12-02). Expected change = probability x size.",
+    "m12_bp": -18,
+    "m12_note": "Not computed: no free 12-month OIS/futures strip. 2y bond spread shown as a proxy. Proxy: 2y yield minus overnight rate (average over the tenor, includes term premium).",
+    "lean": "No clear signal",
+    "notes": [
+     "RBA F1 1-month OIS: no recent value (last 2022-12-01); not used.",
+     "RBA F1 3-month OIS: no recent value (last 2022-12-01); not used.",
+     "RBA F1 6-month OIS: no recent value (last 2022-12-01); not used.",
+     "Next-meeting figure is true market-implied (ASX 30-day interbank cash rate futures, ASX's own published probability). The 2y bond spread is a proxy for the 12-month view."
+    ],
+    "prob": {
+     "p_change": 3,
+     "p_no_change": 97,
+     "to_rate": 4.6,
+     "change_bp": -25,
+     "as_of": "2026-12-02",
+     "source": "ASX RBA Rate Tracker (30-day interbank cash rate futures)",
+     "url": "https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker"
+    },
+    "m12_proxy": true,
+    "lean_kind": "proxy",
+    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp"
+   },
+   "macro": {
+    "cpi": {
+     "value": 4.92,
+     "as_of": "2026-10",
+     "source": "OECD Prices (national CPI, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    },
+    "target": {
+     "text": "2\u20133% CPI (midpoint 2.5%)",
+     "mid": 2.5,
+     "url": "https://www.rba.gov.au/inflation/inflation-target.html"
+    },
+    "cpi_gap": 2.42,
+    "real_rate": {
+     "value": -0.07,
+     "as_of": "2026-10",
+     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
+     "url": ""
+    },
+    "gdp": {
+     "value": 1.91,
+     "as_of": "2026-Q3",
+     "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    }
+   },
+   "history": {
+    "file": "data/history/rba.json"
+   }
+  },
+  {
+   "id": "snb",
+   "name": "Swiss National Bank",
+   "country": "Switzerland",
+   "currency": "CHF",
+   "bis_area": "CH",
+   "policy": {
+    "value": 0.0,
+    "label": "SNB policy rate",
+    "as_of": "2026-11-27",
+    "source": "SNB data portal (SNB policy rate)",
+    "url": "https://data.snb.ch/en/topics/ziredev/cube/snbgwdzid",
+    "last_change": {
+     "date": "2025-06-20",
+     "from": 0.25,
+     "to": 0.0,
+     "source": "SNB data portal (SNB policy rate)",
+     "url": "https://data.snb.ch/en/topics/ziredev/cube/snbgwdzid"
+    }
+   },
+   "meetings": {
+    "next": [
+     "2026-12-10",
+     "2027-03-18",
+     "2027-06-24"
+    ],
+    "label": "Monetary policy assessment",
+    "url": "https://www.snb.ch/en/services-events/digital-services/event-schedule",
+    "checked": "2026-12-04",
+    "status": "ok"
+   },
+   "market": {
+    "method": "none",
+    "overnight": {
+     "value": -0.04,
+     "as_of": "2026-11-27",
+     "source": "SARON (SIX), via SNB data portal",
+     "url": "https://data.snb.ch/en/topics/ziredev/cube/snbgwdzid"
+    },
+    "tenors": [],
+    "next_bp": null,
+    "next_note": "Unknown: no free primary source for SARON futures/OIS.",
+    "m12_bp": null,
+    "m12_note": "Unknown: the SNB stopped publishing short Confederation bond yields (cube rendoblid) in Jul/Aug 2025; only the 10y spot is published.",
+    "lean": "Unknown",
+    "notes": [],
+    "lean_kind": "none",
+    "lean_basis": ""
+   },
+   "macro": {
+    "cpi": {
+     "value": 1.46,
+     "as_of": "2026-10",
+     "source": "Swiss CPI % y/y (FSO), via SNB data portal",
+     "url": "https://data.snb.ch/en/topics/ziredev/cube/plkopr"
+    },
+    "target": {
+     "text": "Price stability: CPI below 2%",
+     "mid": null,
+     "url": "https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/strategy"
+    },
+    "cpi_gap": null,
+    "real_rate": {
+     "value": -1.46,
+     "as_of": "2026-10",
+     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
+     "url": ""
+    },
+    "gdp": {
+     "value": 2.6,
+     "as_of": "2026-Q3",
+     "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    }
+   },
+   "history": {
+    "file": "data/history/snb.json"
+   }
+  },
+  {
+   "id": "rbnz",
+   "name": "Reserve Bank of New Zealand",
+   "country": "New Zealand",
+   "currency": "NZD",
+   "bis_area": "NZ",
+   "policy": {
+    "value": 2.75,
+    "label": "Official Cash Rate",
+    "as_of": "2026-11-27",
+    "source": "BIS central bank policy rates (OCR)",
+    "url": "https://data.bis.org/topics/CBPOL",
+    "last_change": {
+     "date": "2026-09-03",
+     "from": 2.5,
+     "to": 2.75,
+     "source": "BIS central bank policy rates (OCR)",
+     "url": "https://data.bis.org/topics/CBPOL"
+    }
+   },
+   "meetings": {
+    "next": [
+     "2026-12-09",
+     "2027-02-10",
+     "2027-03-17"
+    ],
+    "label": "OCR decision",
+    "url": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
+    "checked": "2026-12-04",
+    "status": "ok"
+   },
+   "market": {
+    "method": "none",
+    "overnight": null,
+    "tenors": [],
+    "next_bp": null,
+    "next_note": "Unknown: RBNZ data files refuse automated requests (HTTP 403); not bypassed.",
+    "m12_bp": null,
+    "m12_note": "Unknown: no other free primary source for NZ bank-bill/OIS/2y rates.",
+    "lean": "Unknown",
+    "notes": [],
+    "lean_kind": "none",
+    "lean_basis": ""
+   },
+   "macro": {
+    "cpi": {
+     "value": 3.71,
+     "as_of": "2026-Q3",
+     "source": "OECD Prices (national CPI, % y/y) quarterly",
+     "url": "https://data-explorer.oecd.org/"
+    },
+    "target": {
+     "text": "1\u20133% CPI, focus on 2% midpoint",
+     "mid": 2.0,
+     "url": "https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/monetary-policy-framework"
+    },
+    "cpi_gap": 1.71,
+    "real_rate": {
+     "value": -0.96,
+     "as_of": "2026-Q3",
+     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
+     "url": ""
+    },
+    "gdp": {
+     "value": 2.55,
+     "as_of": "2026-Q2",
+     "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
+     "url": "https://data-explorer.oecd.org/"
+    }
+   },
+   "history": {
+    "file": "data/history/rbnz.json"
+   }
+  }
+ ],
+ "scores_summary": {
+  "records": 0,
+  "snapshots": 1,
+  "first_snapshot": "2026-12-04"
+ },
+ "warnings": []
+}
