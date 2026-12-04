@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04T12:24Z",
+ "generated_utc": "2026-12-04T12:34Z",
  "banks": [
   {
    "id": "fed",
@@ -159,51 +159,17 @@
      "source": "\u20acSTR, ECB",
      "url": "https://data.ecb.europa.eu/data/datasets/EST"
     },
-    "tenors": [
-     {
-      "tenor": "3m",
-      "yield": 2.709,
-      "as_of": "2026-12-03",
-      "source": "ECB AAA euro area govt yield curve (spot)",
-      "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 26
-     },
-     {
-      "tenor": "6m",
-      "yield": 2.838,
-      "as_of": "2026-12-03",
-      "source": "ECB AAA euro area govt yield curve (spot)",
-      "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 39
-     },
-     {
-      "tenor": "1y",
-      "yield": 2.978,
-      "as_of": "2026-12-03",
-      "source": "ECB AAA euro area govt yield curve (spot)",
-      "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 53
-     },
-     {
-      "tenor": "2y",
-      "yield": 3.044,
-      "as_of": "2026-12-03",
-      "source": "ECB AAA euro area govt yield curve (spot)",
-      "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 60
-     }
-    ],
+    "tenors": [],
     "next_bp": null,
     "next_note": "Not computed: \u20acSTR futures/OIS are not available from a free primary source.",
-    "m12_bp": 53,
-    "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
-    "lean": "Proxy lean: Hikes",
+    "m12_bp": null,
+    "m12_note": "",
+    "lean": "Unknown",
     "notes": [
      "AAA-rated euro govt spot yields minus \u20acSTR. Govt curve trades below OIS (scarcity/safety), so cuts may look larger than priced."
     ],
-    "m12_proxy": true,
-    "lean_kind": "proxy",
-    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp"
+    "lean_kind": "none",
+    "lean_basis": ""
    },
    "macro": {
     "cpi": {
@@ -1031,5 +997,7 @@
   "snapshots": 1,
   "first_snapshot": "2026-12-04"
  },
- "warnings": []
+ "warnings": [
+  "[warn] ECB YC: HTTP 503 for https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M+SR_6M+SR_1Y+SR_2Y?lastNObservations=800&format=csvdata"
+ ]
 }
