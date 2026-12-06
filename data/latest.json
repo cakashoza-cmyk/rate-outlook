@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-06T10:48Z",
+ "generated_utc": "2026-12-06T21:23Z",
  "banks": [
   {
    "id": "fed",
@@ -10,7 +10,7 @@
    "policy": {
     "value": 4.0,
     "label": "upper bound",
-    "as_of": "2026-12-05",
+    "as_of": "2026-12-06",
     "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
     "url": "https://fred.stlouisfed.org/series/DFEDTARU",
     "last_change": {
@@ -819,7 +819,7 @@
      }
     ],
     "next_bp": -0.8,
-    "next_note": "ASX: 3% probability of a move to 4.60% at the next meeting (settlement 2026-12-02). Expected change = probability x size.",
+    "next_note": "ASX: 3% probability of a move to 4.60% at the next meeting (settlement 2026-12-04). Expected change = probability x size.",
     "m12_bp": -18,
     "m12_note": "Not computed: no free 12-month OIS/futures strip. 2y bond spread shown as a proxy. Proxy: 2y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "No clear signal",
@@ -834,7 +834,7 @@
      "p_no_change": 97,
      "to_rate": 4.6,
      "change_bp": -25,
-     "as_of": "2026-12-02",
+     "as_of": "2026-12-04",
      "source": "ASX RBA Rate Tracker (30-day interbank cash rate futures)",
      "url": "https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker"
     },
