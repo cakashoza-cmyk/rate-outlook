@@ -1,10 +1,10 @@
 {
  "date": "2026-12-08",
- "generated_utc": "2026-12-08T03:03Z",
+ "generated_utc": "2026-12-08T13:39Z",
  "banks": {
   "fed": {
    "policy": 4.0,
-   "policy_asof": "2026-12-07",
+   "policy_asof": "2026-12-08",
    "next_meeting": "2026-12-09",
    "method": "proxy",
    "next_bp": null,
@@ -22,11 +22,11 @@
   },
   "boe": {
    "policy": 4.0,
-   "policy_asof": "2026-12-04",
+   "policy_asof": "2026-12-07",
    "next_meeting": "2026-12-17",
    "method": "true",
-   "next_bp": 17,
-   "m12_bp": 89,
+   "next_bp": 19,
+   "m12_bp": 84,
    "lean": "Hikes priced"
   },
   "boj": {
@@ -48,13 +48,13 @@
    "lean": "Unknown"
   },
   "rbi": {
-   "policy": 5.5,
-   "policy_asof": "2026-10-19",
+   "policy": 6.0,
+   "policy_asof": "2026-12-08",
    "next_meeting": "2027-02-05",
    "method": "proxy",
    "next_bp": null,
-   "m12_bp": null,
-   "lean": "Unknown"
+   "m12_bp": 75,
+   "lean": "Proxy lean: Hikes"
   },
   "boc": {
    "policy": 2.5,
@@ -70,7 +70,7 @@
    "policy_asof": "2026-12-07",
    "next_meeting": "2026-12-08",
    "method": "true",
-   "next_bp": -0.8,
+   "next_bp": -2.2,
    "m12_bp": -18,
    "lean": "No clear signal"
   },
