@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-09",
+ "generated_utc": "2026-12-09T00:10Z",
+ "banks": {
+  "fed": {
+   "policy": 4.0,
+   "policy_asof": "2026-12-08",
+   "next_meeting": "2026-12-09",
+   "method": "proxy",
+   "next_bp": null,
+   "m12_bp": 82,
+   "lean": "Proxy lean: Hikes"
+  },
+  "ecb": {
+   "policy": 2.5,
+   "policy_asof": "2026-12-01",
+   "next_meeting": "2026-12-17",
+   "method": "proxy",
+   "next_bp": null,
+   "m12_bp": 51,
+   "lean": "Proxy lean: Hikes"
+  },
+  "boe": {
+   "policy": 4.0,
+   "policy_asof": "2026-12-07",
+   "next_meeting": "2026-12-17",
+   "method": "true",
+   "next_bp": 19,
+   "m12_bp": 84,
+   "lean": "Hikes priced"
+  },
+  "boj": {
+   "policy": 1.25,
+   "policy_asof": "2026-12-01",
+   "next_meeting": "2026-12-18",
+   "method": "proxy",
+   "next_bp": null,
+   "m12_bp": 48,
+   "lean": "Proxy lean: Hikes"
+  },
+  "pboc": {
+   "policy": 3.0,
+   "policy_asof": "2026-12-01",
+   "next_meeting": "2026-12-21",
+   "method": "none",
+   "next_bp": null,
+   "m12_bp": null,
+   "lean": "Unknown"
+  },
+  "rbi": {
+   "policy": 6.0,
+   "policy_asof": "2026-12-09",
+   "next_meeting": "2027-02-05",
+   "method": "proxy",
+   "next_bp": null,
+   "m12_bp": 75,
+   "lean": "Proxy lean: Hikes"
+  },
+  "boc": {
+   "policy": 2.5,
+   "policy_asof": "2026-12-07",
+   "next_meeting": "2026-12-09",
+   "method": "proxy",
+   "next_bp": null,
+   "m12_bp": 71,
+   "lean": "Proxy lean: Hikes"
+  },
+  "rba": {
+   "policy": 4.85,
+   "policy_asof": "2026-12-08",
+   "next_meeting": "2027-02-09",
+   "method": "true",
+   "next_bp": -2.2,
+   "m12_bp": -18,
+   "lean": "No clear signal"
+  },
+  "snb": {
+   "policy": 0.0,
+   "policy_asof": "2026-12-04",
+   "next_meeting": "2026-12-10",
+   "method": "none",
+   "next_bp": null,
+   "m12_bp": null,
+   "lean": "Unknown"
+  },
+  "rbnz": {
+   "policy": 2.75,
+   "policy_asof": "2026-11-27",
+   "next_meeting": "2026-12-09",
+   "method": "none",
+   "next_bp": null,
+   "m12_bp": null,
+   "lean": "Unknown"
+  }
+ }
+}
