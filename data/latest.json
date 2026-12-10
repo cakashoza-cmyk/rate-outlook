@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-09T15:24Z",
+ "generated_utc": "2026-12-10T04:17Z",
  "banks": [
   {
    "id": "fed",
@@ -27,9 +27,9 @@
    },
    "meetings": {
     "next": [
-     "2026-12-09",
      "2027-01-27",
-     "2027-03-17"
+     "2027-03-17",
+     "2027-04-28"
     ],
     "label": "FOMC (decision on final day)",
     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
@@ -47,40 +47,40 @@
     "tenors": [
      {
       "tenor": "3m",
-      "yield": 4.37,
-      "as_of": "2026-12-08",
+      "yield": 4.38,
+      "as_of": "2026-12-09",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 48
+      "spread_bp": 49
      },
      {
       "tenor": "6m",
       "yield": 4.54,
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "spread_bp": 65
      },
      {
       "tenor": "1y",
-      "yield": 4.71,
-      "as_of": "2026-12-08",
+      "yield": 4.7,
+      "as_of": "2026-12-09",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 82
+      "spread_bp": 81
      },
      {
       "tenor": "2y",
-      "yield": 4.83,
-      "as_of": "2026-12-08",
+      "yield": 4.78,
+      "as_of": "2026-12-09",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 94
+      "spread_bp": 89
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: fed funds futures (the true implied path) are not available from a free primary source.",
-    "m12_bp": 82,
+    "m12_bp": 81,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -129,7 +129,7 @@
    "policy": {
     "value": 2.5,
     "label": "deposit facility rate",
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "source": "ECB Data Portal (deposit facility rate)",
     "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
     "last_change": {
@@ -383,32 +383,32 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": 1.227,
-     "as_of": "2026-12-07",
+     "value": 1.231,
+     "as_of": "2026-12-08",
      "source": "Uncollateralized overnight call rate (TONA), BoJ",
      "url": "https://www.stat-search.boj.or.jp/"
     },
     "tenors": [
      {
       "tenor": "1y",
-      "yield": 1.695,
-      "as_of": "2026-12-08",
+      "yield": 1.687,
+      "as_of": "2026-12-09",
       "source": "Japan MOF JGB interest rates",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
-      "spread_bp": 47
+      "spread_bp": 46
      },
      {
       "tenor": "2y",
-      "yield": 1.837,
-      "as_of": "2026-12-08",
+      "yield": 1.822,
+      "as_of": "2026-12-09",
       "source": "Japan MOF JGB interest rates",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
-      "spread_bp": 61
+      "spread_bp": 59
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: TONA OIS/futures are not available from a free primary source.",
-    "m12_bp": 47,
+    "m12_bp": 46,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -476,31 +476,31 @@
     "method": "none",
     "overnight": {
      "value": 1.252,
-     "as_of": "2026-12-09",
+     "as_of": "2026-12-10",
      "source": "Shibor O/N (CFETS)",
      "url": "https://www.shibor.org/"
     },
     "tenors": [
      {
       "tenor": "3m Shibor",
-      "yield": 1.3845,
-      "as_of": "2026-12-09",
+      "yield": 1.3835,
+      "as_of": "2026-12-10",
       "source": "Shibor (CFETS)",
       "url": "https://www.shibor.org/",
       "spread_bp": 13
      },
      {
       "tenor": "6m Shibor",
-      "yield": 1.4045,
-      "as_of": "2026-12-09",
+      "yield": 1.4025,
+      "as_of": "2026-12-10",
       "source": "Shibor (CFETS)",
       "url": "https://www.shibor.org/",
       "spread_bp": 15
      },
      {
       "tenor": "1y Shibor",
-      "yield": 1.4235,
-      "as_of": "2026-12-09",
+      "yield": 1.4225,
+      "as_of": "2026-12-10",
       "source": "Shibor (CFETS)",
       "url": "https://www.shibor.org/",
       "spread_bp": 17
@@ -556,7 +556,7 @@
    "policy": {
     "value": 6.0,
     "label": "policy repo rate",
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "source": "RBI homepage, Policy Repo Rate (fetched)",
     "url": "https://www.rbi.org.in/",
     "last_change": {
@@ -580,7 +580,7 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": "4.90% - 6.10%",
+     "value": "4.80% - 6.00%",
      "as_of": "2026-12-08",
      "source": "Call money range, RBI homepage (reference only; spreads use repo)",
      "url": "https://www.rbi.org.in/"
@@ -675,9 +675,9 @@
    },
    "meetings": {
     "next": [
-     "2026-12-09",
      "2027-01-27",
-     "2027-03-03"
+     "2027-03-03",
+     "2027-04-28"
     ],
     "label": "Interest rate announcement",
     "url": "https://www.bankofcanada.ca/press/upcoming-events/",
@@ -777,7 +777,7 @@
    "policy": {
     "value": 4.85,
     "label": "cash rate target",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "source": "RBA statistical table F1 (cash rate target, daily)",
     "url": "https://www.rba.gov.au/statistics/tables/#interest-rates",
     "last_change": {
@@ -803,7 +803,7 @@
     "method": "true",
     "overnight": {
      "value": 4.85,
-     "as_of": "2026-12-08",
+     "as_of": "2026-12-09",
      "source": "Interbank overnight cash rate, RBA F1",
      "url": "https://www.rba.gov.au/statistics/tables/csv/f1-data.csv"
     },
@@ -972,9 +972,9 @@
    },
    "meetings": {
     "next": [
-     "2026-12-09",
      "2027-02-10",
-     "2027-03-17"
+     "2027-03-17",
+     "2027-05-05"
     ],
     "label": "OCR decision",
     "url": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
@@ -1027,7 +1027,7 @@
  ],
  "scores_summary": {
   "records": 0,
-  "snapshots": 6,
+  "snapshots": 7,
   "first_snapshot": "2026-12-04"
  },
  "warnings": []
