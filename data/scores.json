@@ -11,6 +11,17 @@
    "actual_bp": 0,
    "error_bp": 0.8,
    "direction_hit": true
+  },
+  {
+   "bank": "fed",
+   "meeting": "2026-12-09",
+   "snapshot_date": "2026-12-08",
+   "method": "proxy",
+   "implied_next_bp": null,
+   "lean_before": "Proxy lean: Hikes",
+   "actual_bp": 25,
+   "error_bp": null,
+   "direction_hit": null
   }
  ],
  "first_snapshot": "2026-12-04",
