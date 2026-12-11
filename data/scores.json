@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-10",
- "records": [],
+ "updated": "2026-12-11",
+ "records": [
+  {
+   "bank": "rba",
+   "meeting": "2026-12-08",
+   "snapshot_date": "2026-12-07",
+   "method": "true",
+   "implied_next_bp": -0.8,
+   "lean_before": "No clear signal",
+   "actual_bp": 0,
+   "error_bp": 0.8,
+   "direction_hit": true
+  }
+ ],
  "first_snapshot": "2026-12-04",
- "snapshots": 7
+ "snapshots": 8
 }
