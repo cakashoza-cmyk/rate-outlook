@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-11T18:37Z",
+ "generated_utc": "2026-12-12T06:38Z",
  "banks": [
   {
    "id": "fed",
@@ -47,40 +47,40 @@
     "tenors": [
      {
       "tenor": "3m",
-      "yield": 4.36,
-      "as_of": "2026-12-10",
+      "yield": 4.37,
+      "as_of": "2026-12-11",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 22
+      "spread_bp": 23
      },
      {
       "tenor": "6m",
-      "yield": 4.54,
-      "as_of": "2026-12-10",
+      "yield": 4.55,
+      "as_of": "2026-12-11",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 40
+      "spread_bp": 41
      },
      {
       "tenor": "1y",
-      "yield": 4.7,
-      "as_of": "2026-12-10",
+      "yield": 4.69,
+      "as_of": "2026-12-11",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 56
+      "spread_bp": 55
      },
      {
       "tenor": "2y",
-      "yield": 4.78,
-      "as_of": "2026-12-10",
+      "yield": 4.74,
+      "as_of": "2026-12-11",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 64
+      "spread_bp": 60
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: fed funds futures (the true implied path) are not available from a free primary source.",
-    "m12_bp": 56,
+    "m12_bp": 55,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -129,7 +129,7 @@
    "policy": {
     "value": 2.5,
     "label": "deposit facility rate",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-12",
     "source": "ECB Data Portal (deposit facility rate)",
     "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
     "last_change": {
@@ -556,7 +556,7 @@
    "policy": {
     "value": 6.0,
     "label": "policy repo rate",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-12",
     "source": "RBI homepage, Policy Repo Rate (fetched)",
     "url": "https://www.rbi.org.in/",
     "last_change": {
@@ -819,7 +819,7 @@
      }
     ],
     "next_bp": -1.5,
-    "next_note": "ASX: 6% probability of a move to 4.60% at the next meeting (settlement 2026-12-09). Expected change = probability x size.",
+    "next_note": "ASX: 6% probability of a move to 4.60% at the next meeting (settlement 2026-12-11). Expected change = probability x size.",
     "m12_bp": -30,
     "m12_note": "Not computed: no free 12-month OIS/futures strip. 2y bond spread shown as a proxy. Proxy: 2y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Cuts",
@@ -834,7 +834,7 @@
      "p_no_change": 94,
      "to_rate": 4.6,
      "change_bp": -25,
-     "as_of": "2026-12-09",
+     "as_of": "2026-12-11",
      "source": "ASX RBA Rate Tracker (30-day interbank cash rate futures)",
      "url": "https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker"
     },
@@ -1028,7 +1028,7 @@
  ],
  "scores_summary": {
   "records": 2,
-  "snapshots": 8,
+  "snapshots": 9,
   "first_snapshot": "2026-12-04"
  },
  "warnings": []
