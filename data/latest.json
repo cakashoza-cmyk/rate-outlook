@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-12T17:17Z",
+ "generated_utc": "2026-12-13T05:18Z",
  "banks": [
   {
    "id": "fed",
@@ -129,7 +129,7 @@
    "policy": {
     "value": 2.5,
     "label": "deposit facility rate",
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-13",
     "source": "ECB Data Portal (deposit facility rate)",
     "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
     "last_change": {
@@ -519,8 +519,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 0.6,
-     "as_of": "2026-11",
+     "value": 0.7,
+     "as_of": "2026-10",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -531,8 +531,8 @@
     },
     "cpi_gap": null,
     "real_rate": {
-     "value": 2.4,
-     "as_of": "2026-11",
+     "value": 2.3,
+     "as_of": "2026-10",
      "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
      "url": ""
     },
@@ -556,7 +556,7 @@
    "policy": {
     "value": 6.0,
     "label": "policy repo rate",
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-13",
     "source": "RBI homepage, Policy Repo Rate (fetched)",
     "url": "https://www.rbi.org.in/",
     "last_change": {
@@ -1028,7 +1028,7 @@
  ],
  "scores_summary": {
   "records": 2,
-  "snapshots": 9,
+  "snapshots": 10,
   "first_snapshot": "2026-12-04"
  },
  "warnings": []
