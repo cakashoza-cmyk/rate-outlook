@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-14T17:56Z",
+ "generated_utc": "2026-12-15T10:53Z",
  "banks": [
   {
    "id": "fed",
@@ -47,35 +47,35 @@
     "tenors": [
      {
       "tenor": "3m",
-      "yield": 4.37,
-      "as_of": "2026-12-11",
+      "yield": 4.39,
+      "as_of": "2026-12-14",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 23
+      "spread_bp": 25
      },
      {
       "tenor": "6m",
-      "yield": 4.55,
-      "as_of": "2026-12-11",
+      "yield": 4.58,
+      "as_of": "2026-12-14",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 41
+      "spread_bp": 44
      },
      {
       "tenor": "1y",
       "yield": 4.69,
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "spread_bp": 55
      },
      {
       "tenor": "2y",
-      "yield": 4.74,
-      "as_of": "2026-12-11",
+      "yield": 4.72,
+      "as_of": "2026-12-14",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 60
+      "spread_bp": 58
      }
     ],
     "next_bp": null,
@@ -129,7 +129,7 @@
    "policy": {
     "value": 2.5,
     "label": "deposit facility rate",
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-15",
     "source": "ECB Data Portal (deposit facility rate)",
     "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
     "last_change": {
@@ -154,8 +154,8 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": 2.442,
-     "as_of": "2026-12-11",
+     "value": 2.443,
+     "as_of": "2026-12-14",
      "source": "\u20acSTR, ECB",
      "url": "https://data.ecb.europa.eu/data/datasets/EST"
     },
@@ -166,7 +166,7 @@
       "as_of": "2026-12-11",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 30
+      "spread_bp": 29
      },
      {
       "tenor": "6m",
@@ -244,7 +244,7 @@
    "policy": {
     "value": 4.0,
     "label": "Bank Rate",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-14",
     "source": "Bank of England database (Bank Rate, IUDBEDR)",
     "url": "https://www.bankofengland.co.uk/boeapps/database/",
     "last_change": {
@@ -269,8 +269,8 @@
    "market": {
     "method": "true",
     "overnight": {
-     "value": 3.9856,
-     "as_of": "2026-12-09",
+     "value": 3.9863,
+     "as_of": "2026-12-11",
      "source": "SONIA, Bank of England (IUDSOIA)",
      "url": "https://www.bankofengland.co.uk/boeapps/database/"
     },
@@ -383,32 +383,32 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": 1.228,
-     "as_of": "2026-12-10",
+     "value": 1.227,
+     "as_of": "2026-12-11",
      "source": "Uncollateralized overnight call rate (TONA), BoJ",
      "url": "https://www.stat-search.boj.or.jp/"
     },
     "tenors": [
      {
       "tenor": "1y",
-      "yield": 1.681,
-      "as_of": "2026-12-11",
+      "yield": 1.688,
+      "as_of": "2026-12-14",
       "source": "Japan MOF JGB interest rates",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
-      "spread_bp": 45
+      "spread_bp": 46
      },
      {
       "tenor": "2y",
-      "yield": 1.796,
-      "as_of": "2026-12-11",
+      "yield": 1.791,
+      "as_of": "2026-12-14",
       "source": "Japan MOF JGB interest rates",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
-      "spread_bp": 57
+      "spread_bp": 56
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: TONA OIS/futures are not available from a free primary source.",
-    "m12_bp": 45,
+    "m12_bp": 46,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -475,32 +475,32 @@
    "market": {
     "method": "none",
     "overnight": {
-     "value": 1.253,
-     "as_of": "2026-12-14",
+     "value": 1.252,
+     "as_of": "2026-12-15",
      "source": "Shibor O/N (CFETS)",
      "url": "https://www.shibor.org/"
     },
     "tenors": [
      {
       "tenor": "3m Shibor",
-      "yield": 1.379,
-      "as_of": "2026-12-14",
+      "yield": 1.3799,
+      "as_of": "2026-12-15",
       "source": "Shibor (CFETS)",
       "url": "https://www.shibor.org/",
       "spread_bp": 13
      },
      {
       "tenor": "6m Shibor",
-      "yield": 1.3968,
-      "as_of": "2026-12-14",
+      "yield": 1.3972,
+      "as_of": "2026-12-15",
       "source": "Shibor (CFETS)",
       "url": "https://www.shibor.org/",
-      "spread_bp": 14
+      "spread_bp": 15
      },
      {
       "tenor": "1y Shibor",
-      "yield": 1.4157,
-      "as_of": "2026-12-14",
+      "yield": 1.4141,
+      "as_of": "2026-12-15",
       "source": "Shibor (CFETS)",
       "url": "https://www.shibor.org/",
       "spread_bp": 16
@@ -519,8 +519,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 0.7,
-     "as_of": "2026-10",
+     "value": 0.6,
+     "as_of": "2026-11",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -531,8 +531,8 @@
     },
     "cpi_gap": null,
     "real_rate": {
-     "value": 2.3,
-     "as_of": "2026-10",
+     "value": 2.4,
+     "as_of": "2026-11",
      "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
      "url": ""
     },
@@ -556,7 +556,7 @@
    "policy": {
     "value": 6.0,
     "label": "policy repo rate",
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-15",
     "source": "RBI homepage, Policy Repo Rate (fetched)",
     "url": "https://www.rbi.org.in/",
     "last_change": {
@@ -580,8 +580,8 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": null,
-     "as_of": "2026-12-11",
+     "value": "4.80% - 6.00%",
+     "as_of": "2026-12-14",
      "source": "Call money range, RBI homepage (reference only; spreads use repo)",
      "url": "https://www.rbi.org.in/"
     },
@@ -589,7 +589,7 @@
      {
       "tenor": "91d T-bill",
       "yield": 6.1449,
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
       "spread_bp": 14
@@ -597,7 +597,7 @@
      {
       "tenor": "182d T-bill",
       "yield": 6.6486,
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
       "spread_bp": 65
@@ -605,7 +605,7 @@
      {
       "tenor": "364d T-bill",
       "yield": 6.7478,
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-14",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
       "spread_bp": 75
@@ -778,7 +778,7 @@
    "policy": {
     "value": 4.85,
     "label": "cash rate target",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "source": "RBA statistical table F1 (cash rate target, daily)",
     "url": "https://www.rba.gov.au/statistics/tables/#interest-rates",
     "last_change": {
@@ -804,7 +804,7 @@
     "method": "true",
     "overnight": {
      "value": 4.85,
-     "as_of": "2026-12-11",
+     "as_of": "2026-12-14",
      "source": "Interbank overnight cash rate, RBA F1",
      "url": "https://www.rba.gov.au/statistics/tables/csv/f1-data.csv"
     },
@@ -818,8 +818,8 @@
       "spread_bp": -30
      }
     ],
-    "next_bp": -1.5,
-    "next_note": "ASX: 6% probability of a move to 4.60% at the next meeting (settlement 2026-12-11). Expected change = probability x size.",
+    "next_bp": -3.8,
+    "next_note": "ASX: 15% probability of a move to 4.60% at the next meeting (settlement 2026-12-14). Expected change = probability x size.",
     "m12_bp": -30,
     "m12_note": "Not computed: no free 12-month OIS/futures strip. 2y bond spread shown as a proxy. Proxy: 2y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Cuts",
@@ -830,11 +830,11 @@
      "Next-meeting figure is true market-implied (ASX 30-day interbank cash rate futures, ASX's own published probability). The 2y bond spread is a proxy for the 12-month view."
     ],
     "prob": {
-     "p_change": 6,
-     "p_no_change": 94,
+     "p_change": 15,
+     "p_no_change": 85,
      "to_rate": 4.6,
      "change_bp": -25,
-     "as_of": "2026-12-11",
+     "as_of": "2026-12-14",
      "source": "ASX RBA Rate Tracker (30-day interbank cash rate futures)",
      "url": "https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker"
     },
@@ -1028,7 +1028,7 @@
  ],
  "scores_summary": {
   "records": 3,
-  "snapshots": 11,
+  "snapshots": 12,
   "first_snapshot": "2026-12-04"
  },
  "warnings": []
