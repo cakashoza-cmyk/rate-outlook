@@ -1,10 +1,10 @@
 {
  "date": "2026-12-17",
- "generated_utc": "2026-12-17T08:49Z",
+ "generated_utc": "2026-12-17T18:31Z",
  "banks": {
   "fed": {
    "policy": 4.25,
-   "policy_asof": "2026-12-16",
+   "policy_asof": "2026-12-17",
    "next_meeting": "2027-01-27",
    "method": "proxy",
    "next_bp": null,
@@ -17,21 +17,21 @@
    "next_meeting": "2026-12-17",
    "method": "proxy",
    "next_bp": null,
-   "m12_bp": 49,
+   "m12_bp": 45,
    "lean": "Proxy lean: Hikes"
   },
   "boe": {
    "policy": 4.0,
-   "policy_asof": "2026-12-15",
+   "policy_asof": "2026-12-16",
    "next_meeting": "2026-12-17",
    "method": "true",
-   "next_bp": 20,
-   "m12_bp": 63,
+   "next_bp": 19,
+   "m12_bp": 58,
    "lean": "Hikes priced"
   },
   "boj": {
    "policy": 1.25,
-   "policy_asof": "2026-12-10",
+   "policy_asof": "2026-12-15",
    "next_meeting": "2026-12-18",
    "method": "proxy",
    "next_bp": null,
@@ -40,7 +40,7 @@
   },
   "pboc": {
    "policy": 3.0,
-   "policy_asof": "2026-12-10",
+   "policy_asof": "2026-12-15",
    "next_meeting": "2026-12-21",
    "method": "none",
    "next_bp": null,
@@ -58,11 +58,11 @@
   },
   "boc": {
    "policy": 2.75,
-   "policy_asof": "2026-12-15",
+   "policy_asof": "2026-12-16",
    "next_meeting": "2027-01-27",
    "method": "proxy",
    "next_bp": null,
-   "m12_bp": 38,
+   "m12_bp": 29,
    "lean": "Proxy lean: Hikes"
   },
   "rba": {
@@ -84,8 +84,8 @@
    "lean": "Unknown"
   },
   "rbnz": {
-   "policy": 2.75,
-   "policy_asof": "2026-12-04",
+   "policy": 3.0,
+   "policy_asof": "2026-12-11",
    "next_meeting": "2027-02-10",
    "method": "none",
    "next_bp": null,

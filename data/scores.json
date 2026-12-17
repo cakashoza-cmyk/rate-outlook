@@ -33,6 +33,17 @@
    "actual_bp": 25,
    "error_bp": null,
    "direction_hit": null
+  },
+  {
+   "bank": "rbnz",
+   "meeting": "2026-12-09",
+   "snapshot_date": "2026-12-08",
+   "method": "none",
+   "implied_next_bp": null,
+   "lean_before": "Unknown",
+   "actual_bp": 25,
+   "error_bp": null,
+   "direction_hit": null
   }
  ],
  "first_snapshot": "2026-12-04",
