@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "records": [
   {
    "bank": "rba",
@@ -47,5 +47,5 @@
   }
  ],
  "first_snapshot": "2026-12-04",
- "snapshots": 14
+ "snapshots": 15
 }
