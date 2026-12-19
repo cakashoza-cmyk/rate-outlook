@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-18T18:11Z",
+ "generated_utc": "2026-12-19T08:28Z",
  "banks": [
   {
    "id": "fed",
@@ -10,16 +10,10 @@
    "policy": {
     "value": 4.25,
     "label": "upper bound",
-    "as_of": "2026-12-18",
-    "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
-    "url": "https://fred.stlouisfed.org/series/DFEDTARU",
-    "last_change": {
-     "date": "2026-12-10",
-     "from": 4.0,
-     "to": 4.25,
-     "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
-     "url": "https://fred.stlouisfed.org/series/DFEDTARU"
-    },
+    "as_of": "2026-12-17",
+    "source": "NY Fed (target range, upper bound)",
+    "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json",
+    "last_change": null,
     "range": [
      4.0,
      4.25
@@ -47,32 +41,32 @@
     "tenors": [
      {
       "tenor": "3m",
-      "yield": 4.4,
-      "as_of": "2026-12-17",
+      "yield": 4.42,
+      "as_of": "2026-12-18",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 26
+      "spread_bp": 28
      },
      {
       "tenor": "6m",
-      "yield": 4.6,
-      "as_of": "2026-12-17",
+      "yield": 4.61,
+      "as_of": "2026-12-18",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 46
+      "spread_bp": 47
      },
      {
       "tenor": "1y",
-      "yield": 4.73,
-      "as_of": "2026-12-17",
+      "yield": 4.74,
+      "as_of": "2026-12-18",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 59
+      "spread_bp": 60
      },
      {
       "tenor": "2y",
       "yield": 4.81,
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-18",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "spread_bp": 67
@@ -80,7 +74,7 @@
     ],
     "next_bp": null,
     "next_note": "Not computed: fed funds futures (the true implied path) are not available from a free primary source.",
-    "m12_bp": 59,
+    "m12_bp": 60,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -95,7 +89,7 @@
      "value": 3.68,
      "as_of": "2026-11",
      "source": "BLS CPI-U all items NSA, % y/y (computed)",
-     "url": "https://fred.stlouisfed.org/series/CPIAUCNS (BLS CPI-U, NSA; y/y computed)"
+     "url": "https://www.bls.gov/cpi/ (BLS CPI-U all items NSA; y/y computed)"
     },
     "target": {
      "text": "2% (PCE price index; CPI shown here as context)",
@@ -129,7 +123,7 @@
    "policy": {
     "value": 2.5,
     "label": "deposit facility rate",
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-19",
     "source": "ECB Data Portal (deposit facility rate)",
     "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
     "last_change": {
@@ -371,9 +365,9 @@
    },
    "meetings": {
     "next": [
-     "2026-12-18",
      "2027-01-22",
-     "2027-03-18"
+     "2027-03-18",
+     "2027-04-28"
     ],
     "label": "Monetary Policy Meeting (final day)",
     "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
@@ -556,7 +550,7 @@
    "policy": {
     "value": 6.0,
     "label": "policy repo rate",
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-19",
     "source": "RBI homepage, Policy Repo Rate (fetched)",
     "url": "https://www.rbi.org.in/",
     "last_change": {
@@ -1026,9 +1020,12 @@
   }
  ],
  "scores_summary": {
-  "records": 4,
-  "snapshots": 15,
+  "records": 5,
+  "snapshots": 16,
   "first_snapshot": "2026-12-04"
  },
- "warnings": []
+ "warnings": [
+  "[warn] FRED DFEDTARU: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2023-01-01",
+  "[warn] FRED DFEDTARL: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2023-01-01"
+ ]
 }

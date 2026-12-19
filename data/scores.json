@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "records": [
   {
    "bank": "rba",
@@ -44,8 +44,19 @@
    "actual_bp": 25,
    "error_bp": null,
    "direction_hit": null
+  },
+  {
+   "bank": "ecb",
+   "meeting": "2026-12-17",
+   "snapshot_date": "2026-12-16",
+   "method": "proxy",
+   "implied_next_bp": null,
+   "lean_before": "Proxy lean: Hikes",
+   "actual_bp": 0,
+   "error_bp": null,
+   "direction_hit": null
   }
  ],
  "first_snapshot": "2026-12-04",
- "snapshots": 15
+ "snapshots": 16
 }
