@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-19T08:28Z",
+ "generated_utc": "2026-12-19T17:43Z",
  "banks": [
   {
    "id": "fed",
@@ -513,8 +513,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 0.6,
-     "as_of": "2026-11",
+     "value": 0.7,
+     "as_of": "2026-10",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -525,8 +525,8 @@
     },
     "cpi_gap": null,
     "real_rate": {
-     "value": 2.4,
-     "as_of": "2026-11",
+     "value": 2.3,
+     "as_of": "2026-10",
      "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
      "url": ""
     },
@@ -734,8 +734,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 2.36,
-     "as_of": "2026-11",
+     "value": 3.09,
+     "as_of": "2026-10",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -744,10 +744,10 @@
      "mid": 2.0,
      "url": "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/"
     },
-    "cpi_gap": 0.36,
+    "cpi_gap": 1.09,
     "real_rate": {
-     "value": 0.39,
-     "as_of": "2026-11",
+     "value": -0.34,
+     "as_of": "2026-10",
      "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
      "url": ""
     },
@@ -1008,8 +1008,8 @@
      "url": ""
     },
     "gdp": {
-     "value": 2.55,
-     "as_of": "2026-Q2",
+     "value": 1.67,
+     "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     }
