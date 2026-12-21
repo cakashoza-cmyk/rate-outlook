@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "records": [
   {
    "bank": "rba",
@@ -46,6 +46,17 @@
    "direction_hit": null
   },
   {
+   "bank": "snb",
+   "meeting": "2026-12-10",
+   "snapshot_date": "2026-12-09",
+   "method": "none",
+   "implied_next_bp": null,
+   "lean_before": "Unknown",
+   "actual_bp": 0,
+   "error_bp": null,
+   "direction_hit": null
+  },
+  {
    "bank": "ecb",
    "meeting": "2026-12-17",
    "snapshot_date": "2026-12-16",
@@ -58,5 +69,5 @@
   }
  ],
  "first_snapshot": "2026-12-04",
- "snapshots": 17
+ "snapshots": 18
 }
