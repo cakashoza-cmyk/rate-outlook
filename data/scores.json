@@ -57,6 +57,17 @@
    "direction_hit": null
   },
   {
+   "bank": "boe",
+   "meeting": "2026-12-17",
+   "snapshot_date": "2026-12-16",
+   "method": "true",
+   "implied_next_bp": 20,
+   "lean_before": "Hikes priced",
+   "actual_bp": 0,
+   "error_bp": -20,
+   "direction_hit": false
+  },
+  {
    "bank": "ecb",
    "meeting": "2026-12-17",
    "snapshot_date": "2026-12-16",
