@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22T19:57Z",
+ "generated_utc": "2026-12-23T09:06Z",
  "banks": [
   {
    "id": "fed",
@@ -48,7 +48,7 @@
      {
       "tenor": "3m",
       "yield": 4.45,
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "spread_bp": 31
@@ -56,31 +56,31 @@
      {
       "tenor": "6m",
       "yield": 4.65,
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "spread_bp": 51
      },
      {
       "tenor": "1y",
-      "yield": 4.76,
-      "as_of": "2026-12-21",
+      "yield": 4.74,
+      "as_of": "2026-12-22",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 62
+      "spread_bp": 60
      },
      {
       "tenor": "2y",
-      "yield": 4.86,
-      "as_of": "2026-12-21",
+      "yield": 4.85,
+      "as_of": "2026-12-22",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 72
+      "spread_bp": 71
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: fed funds futures (the true implied path) are not available from a free primary source.",
-    "m12_bp": 62,
+    "m12_bp": 60,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -355,20 +355,7 @@
    "country": "Japan",
    "currency": "JPY",
    "bis_area": "JP",
-   "policy": {
-    "value": 1.25,
-    "label": "short-term policy rate",
-    "as_of": "2026-12-15",
-    "source": "BIS central bank policy rates (BoJ policy rate)",
-    "url": "https://data.bis.org/topics/CBPOL",
-    "last_change": {
-     "date": "2026-09-24",
-     "from": 1.0,
-     "to": 1.25,
-     "source": "BIS central bank policy rates (BoJ policy rate)",
-     "url": "https://data.bis.org/topics/CBPOL"
-    }
-   },
+   "policy": null,
    "meetings": {
     "next": [
      "2027-01-22",
@@ -383,32 +370,32 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": 1.227,
-     "as_of": "2026-12-18",
+     "value": 1.477,
+     "as_of": "2026-12-21",
      "source": "Uncollateralized overnight call rate (TONA), BoJ",
      "url": "https://www.stat-search.boj.or.jp/"
     },
     "tenors": [
      {
       "tenor": "1y",
-      "yield": 1.76,
-      "as_of": "2026-12-21",
+      "yield": 1.762,
+      "as_of": "2026-12-22",
       "source": "Japan MOF JGB interest rates",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
-      "spread_bp": 53
+      "spread_bp": 28
      },
      {
       "tenor": "2y",
-      "yield": 1.871,
-      "as_of": "2026-12-21",
+      "yield": 1.872,
+      "as_of": "2026-12-22",
       "source": "Japan MOF JGB interest rates",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
-      "spread_bp": 64
+      "spread_bp": 40
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: TONA OIS/futures are not available from a free primary source.",
-    "m12_bp": 53,
+    "m12_bp": 28,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -447,20 +434,7 @@
    "country": "China",
    "currency": "CNY",
    "bis_area": "CN",
-   "policy": {
-    "value": 3.0,
-    "label": "1-year LPR",
-    "as_of": "2026-12-15",
-    "source": "BIS central bank policy rates (China series = 1-year Loan Prime Rate)",
-    "url": "https://data.bis.org/topics/CBPOL",
-    "last_change": {
-     "date": "2025-05-20",
-     "from": 3.1,
-     "to": 3.0,
-     "source": "BIS central bank policy rates (China series = 1-year Loan Prime Rate)",
-     "url": "https://data.bis.org/topics/CBPOL"
-    }
-   },
+   "policy": null,
    "meetings": {
     "next": [
      "2027-01-20",
@@ -475,8 +449,8 @@
    "market": {
     "method": "none",
     "overnight": {
-     "value": 1.265,
-     "as_of": "2026-12-22",
+     "value": 1.253,
+     "as_of": "2026-12-23",
      "source": "Shibor O/N (CFETS)",
      "url": "https://www.shibor.org/"
     },
@@ -484,26 +458,26 @@
      {
       "tenor": "3m Shibor",
       "yield": 1.38,
-      "as_of": "2026-12-22",
-      "source": "Shibor (CFETS)",
-      "url": "https://www.shibor.org/",
-      "spread_bp": 12
-     },
-     {
-      "tenor": "6m Shibor",
-      "yield": 1.3965,
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "source": "Shibor (CFETS)",
       "url": "https://www.shibor.org/",
       "spread_bp": 13
      },
      {
-      "tenor": "1y Shibor",
-      "yield": 1.41,
-      "as_of": "2026-12-22",
+      "tenor": "6m Shibor",
+      "yield": 1.3952,
+      "as_of": "2026-12-23",
       "source": "Shibor (CFETS)",
       "url": "https://www.shibor.org/",
-      "spread_bp": 15
+      "spread_bp": 14
+     },
+     {
+      "tenor": "1y Shibor",
+      "yield": 1.409,
+      "as_of": "2026-12-23",
+      "source": "Shibor (CFETS)",
+      "url": "https://www.shibor.org/",
+      "spread_bp": 16
      }
     ],
     "next_bp": null,
@@ -530,12 +504,7 @@
      "url": "http://www.pbc.gov.cn/en/3688066/index.html"
     },
     "cpi_gap": null,
-    "real_rate": {
-     "value": 2.4,
-     "as_of": "2026-11",
-     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
-     "url": ""
-    },
+    "real_rate": null,
     "gdp": {
      "value": 4.5,
      "as_of": "2026-Q3",
@@ -556,17 +525,10 @@
    "policy": {
     "value": 6.0,
     "label": "policy repo rate",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source": "RBI homepage, Policy Repo Rate (fetched)",
     "url": "https://www.rbi.org.in/",
-    "last_change": {
-     "date": "2026-12-04",
-     "from": 5.5,
-     "to": 6.0,
-     "source": "Official press release (hand-verified)",
-     "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
-     "note": "MPC raised the policy repo rate by 50 bp to 6.00% (Resolution, 2\u20134 Dec 2026)"
-    }
+    "last_change": null
    },
    "meetings": {
     "next": [
@@ -580,8 +542,8 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": "4.80% - 6.20%",
-     "as_of": "2026-12-21",
+     "value": "4.80% - 6.35%",
+     "as_of": "2026-12-22",
      "source": "Call money range, RBI homepage (reference only; spreads use repo)",
      "url": "https://www.rbi.org.in/"
     },
@@ -589,7 +551,7 @@
      {
       "tenor": "91d T-bill",
       "yield": 6.1342,
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
       "spread_bp": 13
@@ -597,7 +559,7 @@
      {
       "tenor": "182d T-bill",
       "yield": 6.64,
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
       "spread_bp": 64
@@ -605,7 +567,7 @@
      {
       "tenor": "364d T-bill",
       "yield": 6.73,
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-22",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
       "spread_bp": 73
@@ -777,7 +739,7 @@
    "policy": {
     "value": 4.85,
     "label": "cash rate target",
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "source": "RBA statistical table F1 (cash rate target, daily)",
     "url": "https://www.rba.gov.au/statistics/tables/#interest-rates",
     "last_change": {
@@ -803,7 +765,7 @@
     "method": "true",
     "overnight": {
      "value": 4.85,
-     "as_of": "2026-12-21",
+     "as_of": "2026-12-22",
      "source": "Interbank overnight cash rate, RBA F1",
      "url": "https://www.rba.gov.au/statistics/tables/csv/f1-data.csv"
     },
@@ -956,20 +918,7 @@
    "country": "New Zealand",
    "currency": "NZD",
    "bis_area": "NZ",
-   "policy": {
-    "value": 3.0,
-    "label": "Official Cash Rate",
-    "as_of": "2026-12-11",
-    "source": "BIS central bank policy rates (OCR)",
-    "url": "https://data.bis.org/topics/CBPOL",
-    "last_change": {
-     "date": "2026-12-10",
-     "from": 2.75,
-     "to": 3.0,
-     "source": "BIS central bank policy rates (OCR)",
-     "url": "https://data.bis.org/topics/CBPOL"
-    }
-   },
+   "policy": null,
    "meetings": {
     "next": [
      "2027-02-10",
@@ -1007,12 +956,7 @@
      "url": "https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/monetary-policy-framework"
     },
     "cpi_gap": 1.71,
-    "real_rate": {
-     "value": -0.71,
-     "as_of": "2026-Q3",
-     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
-     "url": ""
-    },
+    "real_rate": null,
     "gdp": {
      "value": 2.55,
      "as_of": "2026-Q2",
@@ -1027,8 +971,14 @@
  ],
  "scores_summary": {
   "records": 7,
-  "snapshots": 19,
+  "snapshots": 20,
   "first_snapshot": "2026-12-04"
  },
- "warnings": []
+ "warnings": [
+  "[warn] BIS US: HTTP 503 for https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.US?startPeriod=2023-01-01&format=csv",
+  "[warn] BIS JP: HTTP 503 for https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.JP?startPeriod=2023-01-01&format=csv",
+  "[warn] BIS CN: HTTP 503 for https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.CN?startPeriod=2023-01-01&format=csv",
+  "[warn] BIS IN: HTTP 503 for https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN?startPeriod=2023-01-01&format=csv",
+  "[warn] BIS NZ: HTTP 503 for https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.NZ?startPeriod=2023-01-01&format=csv"
+ ]
 }
