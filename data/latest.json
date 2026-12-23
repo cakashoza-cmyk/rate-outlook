@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23T09:06Z",
+ "generated_utc": "2026-12-23T19:40Z",
  "banks": [
   {
    "id": "fed",
@@ -10,7 +10,7 @@
    "policy": {
     "value": 4.25,
     "label": "upper bound",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
     "url": "https://fred.stlouisfed.org/series/DFEDTARU",
     "last_change": {
@@ -40,7 +40,7 @@
     "method": "proxy",
     "overnight": {
      "value": 4.14,
-     "as_of": "2026-12-21",
+     "as_of": "2026-12-22",
      "source": "EFFR, NY Fed",
      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json"
     },
@@ -127,15 +127,15 @@
    "currency": "EUR",
    "bis_area": "XM",
    "policy": {
-    "value": 2.5,
+    "value": 2.75,
     "label": "deposit facility rate",
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "source": "ECB Data Portal (deposit facility rate)",
     "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
     "last_change": {
-     "date": "2026-09-16",
-     "from": 2.25,
-     "to": 2.5,
+     "date": "2026-12-23",
+     "from": 2.5,
+     "to": 2.75,
      "source": "ECB Data Portal (deposit facility rate)",
      "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV"
     }
@@ -154,48 +154,48 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": 2.445,
-     "as_of": "2026-12-21",
+     "value": 2.446,
+     "as_of": "2026-12-22",
      "source": "\u20acSTR, ECB",
      "url": "https://data.ecb.europa.eu/data/datasets/EST"
     },
     "tenors": [
      {
       "tenor": "3m",
-      "yield": 2.793,
-      "as_of": "2026-12-21",
+      "yield": 2.79,
+      "as_of": "2026-12-22",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 35
+      "spread_bp": 34
      },
      {
       "tenor": "6m",
-      "yield": 2.875,
-      "as_of": "2026-12-21",
+      "yield": 2.878,
+      "as_of": "2026-12-22",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
       "spread_bp": 43
      },
      {
       "tenor": "1y",
-      "yield": 2.958,
-      "as_of": "2026-12-21",
+      "yield": 2.969,
+      "as_of": "2026-12-22",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 51
+      "spread_bp": 52
      },
      {
       "tenor": "2y",
-      "yield": 2.981,
-      "as_of": "2026-12-21",
+      "yield": 3.0,
+      "as_of": "2026-12-22",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 54
+      "spread_bp": 55
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: \u20acSTR futures/OIS are not available from a free primary source.",
-    "m12_bp": 51,
+    "m12_bp": 52,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -203,7 +203,8 @@
     ],
     "m12_proxy": true,
     "lean_kind": "proxy",
-    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp"
+    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp",
+    "flag": "Market yields are dated 22 Dec 2026, before the latest policy change on 23 Dec 2026. The spread vs the new rate is not reliable until yields update."
    },
    "macro": {
     "cpi": {
@@ -219,7 +220,7 @@
     },
     "cpi_gap": 1.7,
     "real_rate": {
-     "value": -1.2,
+     "value": -0.95,
      "as_of": "2026-11",
      "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
      "url": ""
@@ -244,7 +245,7 @@
    "policy": {
     "value": 4.0,
     "label": "Bank Rate",
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "source": "Bank of England database (Bank Rate, IUDBEDR)",
     "url": "https://www.bankofengland.co.uk/boeapps/database/",
     "last_change": {
@@ -269,8 +270,8 @@
    "market": {
     "method": "true",
     "overnight": {
-     "value": 3.9863,
-     "as_of": "2026-12-18",
+     "value": 3.9842,
+     "as_of": "2026-12-21",
      "source": "SONIA, Bank of England (IUDSOIA)",
      "url": "https://www.bankofengland.co.uk/boeapps/database/"
     },
@@ -493,8 +494,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 0.6,
-     "as_of": "2026-11",
+     "value": 0.7,
+     "as_of": "2026-10",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -550,40 +551,39 @@
     "tenors": [
      {
       "tenor": "91d T-bill",
-      "yield": 6.1342,
+      "yield": 6.1077,
       "as_of": "2026-12-22",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
-      "spread_bp": 13
+      "spread_bp": 11
      },
      {
       "tenor": "182d T-bill",
-      "yield": 6.64,
+      "yield": null,
       "as_of": "2026-12-22",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
-      "spread_bp": 64
+      "spread_bp": null
      },
      {
       "tenor": "364d T-bill",
-      "yield": 6.73,
+      "yield": null,
       "as_of": "2026-12-22",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
-      "spread_bp": 73
+      "spread_bp": null
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: no free primary source for MIBOR OIS.",
-    "m12_bp": 73,
-    "m12_note": "Proxy: 364d T-bill yield minus overnight rate (average over the tenor, includes term premium).",
-    "lean": "Proxy lean: Hikes",
+    "m12_bp": null,
+    "m12_note": "",
+    "lean": "Unknown",
     "notes": [
      "T-bill cut-off yields at the last auction minus the repo rate. Auctions can pre-date a policy move, and system liquidity strongly moves T-bill yields."
     ],
-    "m12_proxy": true,
-    "lean_kind": "proxy",
-    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp"
+    "lean_kind": "none",
+    "lean_basis": ""
    },
    "macro": {
     "cpi": {
@@ -624,7 +624,7 @@
    "policy": {
     "value": 2.75,
     "label": "overnight rate target",
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "source": "Bank of Canada Valet (target for the overnight rate, V39079)",
     "url": "https://www.bankofcanada.ca/valet/docs",
     "last_change": {
@@ -649,8 +649,8 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": 2.75,
-     "as_of": "2026-12-21",
+     "value": 2.77,
+     "as_of": "2026-12-22",
      "source": "CORRA, Bank of Canada",
      "url": "https://www.bankofcanada.ca/valet/docs"
     },
@@ -661,7 +661,7 @@
       "as_of": "2026-12-16",
       "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
       "url": "https://www.bankofcanada.ca/valet/docs",
-      "spread_bp": 5
+      "spread_bp": 3
      },
      {
       "tenor": "6m",
@@ -669,7 +669,7 @@
       "as_of": "2026-12-16",
       "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
       "url": "https://www.bankofcanada.ca/valet/docs",
-      "spread_bp": 15
+      "spread_bp": 13
      },
      {
       "tenor": "1y",
@@ -677,20 +677,20 @@
       "as_of": "2026-12-16",
       "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
       "url": "https://www.bankofcanada.ca/valet/docs",
-      "spread_bp": 29
+      "spread_bp": 27
      },
      {
       "tenor": "2y",
-      "yield": 3.29,
-      "as_of": "2026-12-21",
+      "yield": 3.28,
+      "as_of": "2026-12-22",
       "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
       "url": "https://www.bankofcanada.ca/valet/docs",
-      "spread_bp": 54
+      "spread_bp": 51
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: CORRA futures (CRA) are not available from a free primary source.",
-    "m12_bp": 29,
+    "m12_bp": 27,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -702,8 +702,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 2.36,
-     "as_of": "2026-11",
+     "value": 3.09,
+     "as_of": "2026-10",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -712,10 +712,10 @@
      "mid": 2.0,
      "url": "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/"
     },
-    "cpi_gap": 0.36,
+    "cpi_gap": 1.09,
     "real_rate": {
-     "value": 0.39,
-     "as_of": "2026-11",
+     "value": -0.34,
+     "as_of": "2026-10",
      "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
      "url": ""
     },
@@ -958,8 +958,8 @@
     "cpi_gap": 1.71,
     "real_rate": null,
     "gdp": {
-     "value": 2.55,
-     "as_of": "2026-Q2",
+     "value": 1.67,
+     "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     }
