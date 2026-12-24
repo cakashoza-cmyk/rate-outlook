@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-24",
+ "generated_utc": "2026-12-24T09:16Z",
+ "banks": {
+  "fed": {
+   "policy": 4.25,
+   "policy_asof": "2026-12-23",
+   "next_meeting": "2027-01-27",
+   "method": "proxy",
+   "next_bp": null,
+   "m12_bp": 61,
+   "lean": "Proxy lean: Hikes"
+  },
+  "ecb": {
+   "policy": 2.75,
+   "policy_asof": "2026-12-24",
+   "next_meeting": "2027-02-04",
+   "method": "proxy",
+   "next_bp": null,
+   "m12_bp": 27,
+   "lean": "Proxy lean: Hikes"
+  },
+  "boe": {
+   "policy": 4.0,
+   "policy_asof": "2026-12-22",
+   "next_meeting": "2027-02-04",
+   "method": "true",
+   "next_bp": 15,
+   "m12_bp": 65,
+   "lean": "Hikes priced"
+  },
+  "boj": {
+   "policy": null,
+   "policy_asof": null,
+   "next_meeting": "2027-01-22",
+   "method": "proxy",
+   "next_bp": null,
+   "m12_bp": 29,
+   "lean": "Proxy lean: Hikes"
+  },
+  "pboc": {
+   "policy": null,
+   "policy_asof": null,
+   "next_meeting": "2027-01-20",
+   "method": "none",
+   "next_bp": null,
+   "m12_bp": null,
+   "lean": "Unknown"
+  },
+  "rbi": {
+   "policy": 6.0,
+   "policy_asof": "2026-12-24",
+   "next_meeting": "2027-02-05",
+   "method": "proxy",
+   "next_bp": null,
+   "m12_bp": null,
+   "lean": "Unknown"
+  },
+  "boc": {
+   "policy": 2.75,
+   "policy_asof": "2026-12-22",
+   "next_meeting": "2027-01-27",
+   "method": "proxy",
+   "next_bp": null,
+   "m12_bp": 27,
+   "lean": "Proxy lean: Hikes"
+  },
+  "rba": {
+   "policy": 4.85,
+   "policy_asof": "2026-12-23",
+   "next_meeting": "2027-02-09",
+   "method": "true",
+   "next_bp": -2.2,
+   "m12_bp": -38,
+   "lean": "Proxy lean: Cuts"
+  },
+  "snb": {
+   "policy": 0.0,
+   "policy_asof": "2026-12-18",
+   "next_meeting": "2027-03-18",
+   "method": "none",
+   "next_bp": null,
+   "m12_bp": null,
+   "lean": "Unknown"
+  },
+  "rbnz": {
+   "policy": null,
+   "policy_asof": null,
+   "next_meeting": "2027-02-10",
+   "method": "none",
+   "next_bp": null,
+   "m12_bp": null,
+   "lean": "Unknown"
+  }
+ }
+}
