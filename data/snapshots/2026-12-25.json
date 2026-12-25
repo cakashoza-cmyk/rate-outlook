@@ -1,10 +1,10 @@
 {
  "date": "2026-12-25",
- "generated_utc": "2026-12-25T09:28Z",
+ "generated_utc": "2026-12-25T19:24Z",
  "banks": {
   "fed": {
    "policy": 4.25,
-   "policy_asof": "2026-12-24",
+   "policy_asof": "2026-12-25",
    "next_meeting": "2027-01-27",
    "method": "proxy",
    "next_bp": null,
