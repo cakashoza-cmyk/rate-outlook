@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-26T08:59Z",
+ "generated_utc": "2026-12-26T18:12Z",
  "banks": [
   {
    "id": "fed",
@@ -10,7 +10,7 @@
    "policy": {
     "value": 4.25,
     "label": "upper bound",
-    "as_of": "2026-12-25",
+    "as_of": "2026-12-26",
     "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
     "url": "https://fred.stlouisfed.org/series/DFEDTARU",
     "last_change": {
@@ -110,7 +110,7 @@
      "url": ""
     },
     "gdp": {
-     "value": 2.29,
+     "value": 2.28,
      "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
@@ -339,7 +339,7 @@
      "url": ""
     },
     "gdp": {
-     "value": 1.94,
+     "value": 1.83,
      "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
@@ -493,8 +493,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 0.6,
-     "as_of": "2026-11",
+     "value": 0.7,
+     "as_of": "2026-10",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -701,8 +701,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 2.36,
-     "as_of": "2026-11",
+     "value": 3.09,
+     "as_of": "2026-10",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -711,10 +711,10 @@
      "mid": 2.0,
      "url": "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/"
     },
-    "cpi_gap": 0.36,
+    "cpi_gap": 1.09,
     "real_rate": {
-     "value": 0.39,
-     "as_of": "2026-11",
+     "value": -0.34,
+     "as_of": "2026-10",
      "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
      "url": ""
     },
@@ -957,8 +957,8 @@
     "cpi_gap": 1.71,
     "real_rate": null,
     "gdp": {
-     "value": 2.55,
-     "as_of": "2026-Q2",
+     "value": 1.67,
+     "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     }
