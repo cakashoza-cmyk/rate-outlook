@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-27T09:22Z",
+ "generated_utc": "2026-12-27T18:32Z",
  "banks": [
   {
    "id": "fed",
@@ -10,7 +10,7 @@
    "policy": {
     "value": 4.25,
     "label": "upper bound",
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-27",
     "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
     "url": "https://fred.stlouisfed.org/series/DFEDTARU",
     "last_change": {
