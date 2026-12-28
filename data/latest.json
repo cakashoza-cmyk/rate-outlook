@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-28T10:17Z",
+ "generated_utc": "2026-12-28T23:27Z",
  "banks": [
   {
    "id": "fed",
@@ -10,7 +10,7 @@
    "policy": {
     "value": 4.25,
     "label": "upper bound",
-    "as_of": "2026-12-27",
+    "as_of": "2026-12-28",
     "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
     "url": "https://fred.stlouisfed.org/series/DFEDTARU",
     "last_change": {
@@ -40,39 +40,39 @@
     "method": "proxy",
     "overnight": {
      "value": 4.14,
-     "as_of": "2026-12-23",
+     "as_of": "2026-12-24",
      "source": "EFFR, NY Fed",
      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json"
     },
     "tenors": [
      {
       "tenor": "3m",
-      "yield": 4.46,
-      "as_of": "2026-12-24",
+      "yield": 4.5,
+      "as_of": "2026-12-28",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 32
+      "spread_bp": 36
      },
      {
       "tenor": "6m",
-      "yield": 4.66,
-      "as_of": "2026-12-24",
+      "yield": 4.64,
+      "as_of": "2026-12-28",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 52
+      "spread_bp": 50
      },
      {
       "tenor": "1y",
-      "yield": 4.77,
-      "as_of": "2026-12-24",
+      "yield": 4.75,
+      "as_of": "2026-12-28",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 63
+      "spread_bp": 61
      },
      {
       "tenor": "2y",
       "yield": 4.85,
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-28",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "spread_bp": 71
@@ -80,7 +80,7 @@
     ],
     "next_bp": null,
     "next_note": "Not computed: fed funds futures (the true implied path) are not available from a free primary source.",
-    "m12_bp": 63,
+    "m12_bp": 61,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -162,35 +162,35 @@
     "tenors": [
      {
       "tenor": "3m",
-      "yield": 2.793,
-      "as_of": "2026-12-23",
+      "yield": 2.842,
+      "as_of": "2026-12-24",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 9
+      "spread_bp": 14
      },
      {
       "tenor": "6m",
-      "yield": 2.891,
-      "as_of": "2026-12-23",
+      "yield": 2.922,
+      "as_of": "2026-12-24",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 18
+      "spread_bp": 22
      },
      {
       "tenor": "1y",
-      "yield": 2.992,
-      "as_of": "2026-12-23",
+      "yield": 3.001,
+      "as_of": "2026-12-24",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
       "spread_bp": 29
      },
      {
       "tenor": "2y",
-      "yield": 3.027,
-      "as_of": "2026-12-23",
+      "yield": 3.022,
+      "as_of": "2026-12-24",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 32
+      "spread_bp": 31
      }
     ],
     "next_bp": null,
@@ -738,7 +738,7 @@
    "policy": {
     "value": 4.85,
     "label": "cash rate target",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "source": "RBA statistical table F1 (cash rate target, daily)",
     "url": "https://www.rba.gov.au/statistics/tables/#interest-rates",
     "last_change": {
@@ -764,7 +764,7 @@
     "method": "true",
     "overnight": {
      "value": 4.85,
-     "as_of": "2026-12-23",
+     "as_of": "2026-12-24",
      "source": "Interbank overnight cash rate, RBA F1",
      "url": "https://www.rba.gov.au/statistics/tables/csv/f1-data.csv"
     },
