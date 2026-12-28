@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-27T18:32Z",
+ "generated_utc": "2026-12-28T10:17Z",
  "banks": [
   {
    "id": "fed",
@@ -110,7 +110,7 @@
      "url": ""
     },
     "gdp": {
-     "value": 2.28,
+     "value": 2.29,
      "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
@@ -129,7 +129,7 @@
    "policy": {
     "value": 2.75,
     "label": "deposit facility rate",
-    "as_of": "2026-12-27",
+    "as_of": "2026-12-28",
     "source": "ECB Data Portal (deposit facility rate)",
     "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
     "last_change": {
@@ -154,8 +154,8 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": 2.697,
-     "as_of": "2026-12-23",
+     "value": 2.707,
+     "as_of": "2026-12-24",
      "source": "\u20acSTR, ECB",
      "url": "https://data.ecb.europa.eu/data/datasets/EST"
     },
@@ -166,7 +166,7 @@
       "as_of": "2026-12-23",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 10
+      "spread_bp": 9
      },
      {
       "tenor": "6m",
@@ -174,7 +174,7 @@
       "as_of": "2026-12-23",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 19
+      "spread_bp": 18
      },
      {
       "tenor": "1y",
@@ -190,7 +190,7 @@
       "as_of": "2026-12-23",
       "source": "ECB AAA euro area govt yield curve (spot)",
       "url": "https://data.ecb.europa.eu/data/datasets/YC",
-      "spread_bp": 33
+      "spread_bp": 32
      }
     ],
     "next_bp": null,
@@ -339,7 +339,7 @@
      "url": ""
     },
     "gdp": {
-     "value": 1.83,
+     "value": 1.94,
      "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
@@ -370,16 +370,16 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": 1.477,
-     "as_of": "2026-12-23",
+     "value": 1.478,
+     "as_of": "2026-12-24",
      "source": "Uncollateralized overnight call rate (TONA), BoJ",
      "url": "https://www.stat-search.boj.or.jp/"
     },
     "tenors": [
      {
       "tenor": "1y",
-      "yield": 1.774,
-      "as_of": "2026-12-24",
+      "yield": 1.779,
+      "as_of": "2026-12-25",
       "source": "Japan MOF JGB interest rates",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
       "spread_bp": 30
@@ -387,7 +387,7 @@
      {
       "tenor": "2y",
       "yield": 1.892,
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-25",
       "source": "Japan MOF JGB interest rates",
       "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
       "spread_bp": 41
@@ -449,35 +449,35 @@
    "market": {
     "method": "none",
     "overnight": {
-     "value": 1.238,
-     "as_of": "2026-12-25",
+     "value": 1.253,
+     "as_of": "2026-12-28",
      "source": "Shibor O/N (CFETS)",
      "url": "https://www.shibor.org/"
     },
     "tenors": [
      {
       "tenor": "3m Shibor",
-      "yield": 1.3799,
-      "as_of": "2026-12-25",
+      "yield": 1.379,
+      "as_of": "2026-12-28",
+      "source": "Shibor (CFETS)",
+      "url": "https://www.shibor.org/",
+      "spread_bp": 13
+     },
+     {
+      "tenor": "6m Shibor",
+      "yield": 1.39,
+      "as_of": "2026-12-28",
       "source": "Shibor (CFETS)",
       "url": "https://www.shibor.org/",
       "spread_bp": 14
      },
      {
-      "tenor": "6m Shibor",
-      "yield": 1.393,
-      "as_of": "2026-12-25",
+      "tenor": "1y Shibor",
+      "yield": 1.409,
+      "as_of": "2026-12-28",
       "source": "Shibor (CFETS)",
       "url": "https://www.shibor.org/",
       "spread_bp": 16
-     },
-     {
-      "tenor": "1y Shibor",
-      "yield": 1.4095,
-      "as_of": "2026-12-25",
-      "source": "Shibor (CFETS)",
-      "url": "https://www.shibor.org/",
-      "spread_bp": 17
      }
     ],
     "next_bp": null,
@@ -493,8 +493,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 0.7,
-     "as_of": "2026-10",
+     "value": 0.6,
+     "as_of": "2026-11",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -525,7 +525,7 @@
    "policy": {
     "value": 6.0,
     "label": "policy repo rate",
-    "as_of": "2026-12-27",
+    "as_of": "2026-12-28",
     "source": "RBI homepage, Policy Repo Rate (fetched)",
     "url": "https://www.rbi.org.in/",
     "last_change": null
@@ -542,8 +542,8 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": "4.80% - 6.30%",
-     "as_of": "2026-12-23",
+     "value": null,
+     "as_of": "2026-12-24",
      "source": "Call money range, RBI homepage (reference only; spreads use repo)",
      "url": "https://www.rbi.org.in/"
     },
@@ -551,7 +551,7 @@
      {
       "tenor": "91d T-bill",
       "yield": 6.1077,
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
       "spread_bp": 11
@@ -559,7 +559,7 @@
      {
       "tenor": "182d T-bill",
       "yield": null,
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
       "spread_bp": null
@@ -567,7 +567,7 @@
      {
       "tenor": "364d T-bill",
       "yield": null,
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
       "spread_bp": null
@@ -701,8 +701,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 3.09,
-     "as_of": "2026-10",
+     "value": 2.36,
+     "as_of": "2026-11",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -711,10 +711,10 @@
      "mid": 2.0,
      "url": "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/"
     },
-    "cpi_gap": 1.09,
+    "cpi_gap": 0.36,
     "real_rate": {
-     "value": -0.34,
-     "as_of": "2026-10",
+     "value": 0.39,
+     "as_of": "2026-11",
      "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
      "url": ""
     },
@@ -841,7 +841,7 @@
    "policy": {
     "value": 0.0,
     "label": "SNB policy rate",
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-25",
     "source": "SNB data portal (SNB policy rate)",
     "url": "https://data.snb.ch/en/topics/ziredev/cube/snbgwdzid",
     "last_change": {
@@ -867,7 +867,7 @@
     "method": "none",
     "overnight": {
      "value": -0.04,
-     "as_of": "2026-12-18",
+     "as_of": "2026-12-24",
      "source": "SARON (SIX), via SNB data portal",
      "url": "https://data.snb.ch/en/topics/ziredev/cube/snbgwdzid"
     },
@@ -957,8 +957,8 @@
     "cpi_gap": 1.71,
     "real_rate": null,
     "gdp": {
-     "value": 1.67,
-     "as_of": "2026-Q3",
+     "value": 2.55,
+     "as_of": "2026-Q2",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     }
@@ -970,7 +970,7 @@
  ],
  "scores_summary": {
   "records": 7,
-  "snapshots": 24,
+  "snapshots": 25,
   "first_snapshot": "2026-12-04"
  },
  "warnings": [
