@@ -1,10 +1,10 @@
 {
  "date": "2026-12-30",
- "generated_utc": "2026-12-30T09:50Z",
+ "generated_utc": "2026-12-30T20:19Z",
  "banks": {
   "fed": {
    "policy": 4.25,
-   "policy_asof": "2026-12-29",
+   "policy_asof": "2026-12-30",
    "next_meeting": "2027-01-27",
    "method": "proxy",
    "next_bp": null,
@@ -17,7 +17,7 @@
    "next_meeting": "2027-02-04",
    "method": "proxy",
    "next_bp": null,
-   "m12_bp": 28,
+   "m12_bp": 30,
    "lean": "Proxy lean: Hikes"
   },
   "boe": {
@@ -58,7 +58,7 @@
   },
   "boc": {
    "policy": 2.75,
-   "policy_asof": "2026-12-28",
+   "policy_asof": "2026-12-29",
    "next_meeting": "2027-01-27",
    "method": "proxy",
    "next_bp": null,
