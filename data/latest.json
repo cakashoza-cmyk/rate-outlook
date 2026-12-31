@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31T09:49Z",
+ "generated_utc": "2026-12-31T20:37Z",
  "banks": [
   {
    "id": "fed",
@@ -10,7 +10,7 @@
    "policy": {
     "value": 4.25,
     "label": "upper bound",
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
     "url": "https://fred.stlouisfed.org/series/DFEDTARU",
     "last_change": {
@@ -40,7 +40,7 @@
     "method": "proxy",
     "overnight": {
      "value": 4.14,
-     "as_of": "2026-12-29",
+     "as_of": "2026-12-30",
      "source": "EFFR, NY Fed",
      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json"
     },
@@ -48,39 +48,39 @@
      {
       "tenor": "3m",
       "yield": 4.46,
-      "as_of": "2026-12-30",
+      "as_of": "2026-12-31",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "spread_bp": 32
      },
      {
       "tenor": "6m",
-      "yield": 4.62,
-      "as_of": "2026-12-30",
+      "yield": 4.66,
+      "as_of": "2026-12-31",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 48
+      "spread_bp": 52
      },
      {
       "tenor": "1y",
-      "yield": 4.74,
-      "as_of": "2026-12-30",
+      "yield": 4.82,
+      "as_of": "2026-12-31",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 60
+      "spread_bp": 68
      },
      {
       "tenor": "2y",
-      "yield": 4.83,
-      "as_of": "2026-12-30",
+      "yield": 4.98,
+      "as_of": "2026-12-31",
       "source": "US Treasury par yield curve (CMT)",
       "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 69
+      "spread_bp": 84
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: fed funds futures (the true implied path) are not available from a free primary source.",
-    "m12_bp": 60,
+    "m12_bp": 68,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Hikes",
     "notes": [
@@ -624,7 +624,7 @@
    "policy": {
     "value": 2.75,
     "label": "overnight rate target",
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "source": "Bank of Canada Valet (target for the overnight rate, V39079)",
     "url": "https://www.bankofcanada.ca/valet/docs",
     "last_change": {
@@ -649,50 +649,50 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": 2.83,
-     "as_of": "2026-12-29",
+     "value": 2.87,
+     "as_of": "2026-12-30",
      "source": "CORRA, Bank of Canada",
      "url": "https://www.bankofcanada.ca/valet/docs"
     },
     "tenors": [
      {
       "tenor": "3m",
-      "yield": 2.81,
-      "as_of": "2026-12-23",
+      "yield": 2.82,
+      "as_of": "2026-12-30",
       "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
       "url": "https://www.bankofcanada.ca/valet/docs",
-      "spread_bp": -2
+      "spread_bp": -5
      },
      {
       "tenor": "6m",
-      "yield": 2.92,
-      "as_of": "2026-12-23",
+      "yield": 2.91,
+      "as_of": "2026-12-30",
       "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
       "url": "https://www.bankofcanada.ca/valet/docs",
-      "spread_bp": 9
+      "spread_bp": 4
      },
      {
       "tenor": "1y",
-      "yield": 3.12,
-      "as_of": "2026-12-23",
+      "yield": 3.1,
+      "as_of": "2026-12-30",
       "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
       "url": "https://www.bankofcanada.ca/valet/docs",
-      "spread_bp": 29
+      "spread_bp": 23
      },
      {
       "tenor": "2y",
-      "yield": 3.27,
-      "as_of": "2026-12-29",
+      "yield": 3.23,
+      "as_of": "2026-12-30",
       "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
       "url": "https://www.bankofcanada.ca/valet/docs",
-      "spread_bp": 44
+      "spread_bp": 36
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: CORRA futures (CRA) are not available from a free primary source.",
-    "m12_bp": 29,
+    "m12_bp": 23,
     "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
-    "lean": "Proxy lean: Hikes",
+    "lean": "No clear signal",
     "notes": [
      "Government of Canada T-bill/2y yields minus CORRA. T-bill yields are weekly observations."
     ],
