@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T10:09Z",
+ "generated_utc": "2027-01-01T20:56Z",
  "banks": [
   {
    "id": "fed",
@@ -10,7 +10,7 @@
    "policy": {
     "value": 4.25,
     "label": "upper bound",
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "source": "FRED DFEDTARU/DFEDTARL (Federal Reserve Board)",
     "url": "https://fred.stlouisfed.org/series/DFEDTARU",
     "last_change": {
@@ -641,11 +641,11 @@
      },
      {
       "tenor": "2y",
-      "yield": 3.23,
-      "as_of": "2026-12-30",
+      "yield": 3.33,
+      "as_of": "2026-12-31",
       "source": "Bank of Canada (T-bill market yields weekly; 2y benchmark daily)",
       "url": "https://www.bankofcanada.ca/valet/docs",
-      "spread_bp": 36
+      "spread_bp": 46
      }
     ],
     "next_bp": null,
