@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31T20:37Z",
+ "generated_utc": "2027-01-01T10:09Z",
  "banks": [
   {
    "id": "fed",
@@ -44,51 +44,17 @@
      "source": "EFFR, NY Fed",
      "url": "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json"
     },
-    "tenors": [
-     {
-      "tenor": "3m",
-      "yield": 4.46,
-      "as_of": "2026-12-31",
-      "source": "US Treasury par yield curve (CMT)",
-      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 32
-     },
-     {
-      "tenor": "6m",
-      "yield": 4.66,
-      "as_of": "2026-12-31",
-      "source": "US Treasury par yield curve (CMT)",
-      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 52
-     },
-     {
-      "tenor": "1y",
-      "yield": 4.82,
-      "as_of": "2026-12-31",
-      "source": "US Treasury par yield curve (CMT)",
-      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 68
-     },
-     {
-      "tenor": "2y",
-      "yield": 4.98,
-      "as_of": "2026-12-31",
-      "source": "US Treasury par yield curve (CMT)",
-      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-      "spread_bp": 84
-     }
-    ],
+    "tenors": [],
     "next_bp": null,
     "next_note": "Not computed: fed funds futures (the true implied path) are not available from a free primary source.",
-    "m12_bp": 68,
-    "m12_note": "Proxy: 1y yield minus overnight rate (average over the tenor, includes term premium).",
-    "lean": "Proxy lean: Hikes",
+    "m12_bp": null,
+    "m12_note": "",
+    "lean": "Unknown",
     "notes": [
      "Treasury bill/note yields minus EFFR. Includes term premium and bill supply effects; CMT yields are bond-equivalent, not OIS."
     ],
-    "m12_proxy": true,
-    "lean_kind": "proxy",
-    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp"
+    "lean_kind": "none",
+    "lean_basis": ""
    },
    "macro": {
     "cpi": {
@@ -110,7 +76,7 @@
      "url": ""
     },
     "gdp": {
-     "value": 2.28,
+     "value": 2.29,
      "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
@@ -129,7 +95,7 @@
    "policy": {
     "value": 2.75,
     "label": "deposit facility rate",
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "source": "ECB Data Portal (deposit facility rate)",
     "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
     "last_change": {
@@ -339,7 +305,7 @@
      "url": ""
     },
     "gdp": {
-     "value": 1.83,
+     "value": 1.94,
      "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
@@ -493,8 +459,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 0.7,
-     "as_of": "2026-10",
+     "value": 0.6,
+     "as_of": "2026-11",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -523,11 +489,11 @@
    "currency": "INR",
    "bis_area": "IN",
    "policy": {
-    "value": 6.0,
+    "value": null,
     "label": "policy repo rate",
-    "as_of": "2026-12-31",
-    "source": "RBI homepage, Policy Repo Rate (fetched)",
-    "url": "https://www.rbi.org.in/",
+    "as_of": null,
+    "source": "BIS central bank policy rates",
+    "url": "https://data.bis.org/topics/CBPOL",
     "last_change": null
    },
    "meetings": {
@@ -542,48 +508,47 @@
    "market": {
     "method": "proxy",
     "overnight": {
-     "value": "4.80% - 6.20%",
-     "as_of": "2026-12-30",
+     "value": null,
+     "as_of": null,
      "source": "Call money range, RBI homepage (reference only; spreads use repo)",
      "url": "https://www.rbi.org.in/"
     },
     "tenors": [
      {
       "tenor": "91d T-bill",
-      "yield": 6.087,
-      "as_of": "2026-12-30",
+      "yield": null,
+      "as_of": null,
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
-      "spread_bp": 9
+      "spread_bp": null
      },
      {
       "tenor": "182d T-bill",
-      "yield": 6.6192,
-      "as_of": "2026-12-30",
+      "yield": null,
+      "as_of": null,
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
-      "spread_bp": 62
+      "spread_bp": null
      },
      {
       "tenor": "364d T-bill",
-      "yield": 6.7087,
-      "as_of": "2026-12-30",
+      "yield": null,
+      "as_of": null,
       "source": "RBI homepage: T-bill cut-off at last auction",
       "url": "https://www.rbi.org.in/",
-      "spread_bp": 71
+      "spread_bp": null
      }
     ],
     "next_bp": null,
     "next_note": "Not computed: no free primary source for MIBOR OIS.",
-    "m12_bp": 71,
-    "m12_note": "Proxy: 364d T-bill yield minus overnight rate (average over the tenor, includes term premium).",
-    "lean": "Proxy lean: Hikes",
+    "m12_bp": null,
+    "m12_note": "",
+    "lean": "Unknown",
     "notes": [
      "T-bill cut-off yields at the last auction minus the repo rate. Auctions can pre-date a policy move, and system liquidity strongly moves T-bill yields."
     ],
-    "m12_proxy": true,
-    "lean_kind": "proxy",
-    "lean_basis": "Proxy lean (includes term premium); shown only if |spread| >= 25 bp"
+    "lean_kind": "none",
+    "lean_basis": ""
    },
    "macro": {
     "cpi": {
@@ -598,12 +563,7 @@
      "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=163"
     },
     "cpi_gap": 2.09,
-    "real_rate": {
-     "value": -0.09,
-     "as_of": "2026-10",
-     "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
-     "url": ""
-    },
+    "real_rate": null,
     "gdp": {
      "value": 8.08,
      "as_of": "2026-Q3",
@@ -702,8 +662,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 3.09,
-     "as_of": "2026-10",
+     "value": 2.36,
+     "as_of": "2026-11",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -712,10 +672,10 @@
      "mid": 2.0,
      "url": "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/"
     },
-    "cpi_gap": 1.09,
+    "cpi_gap": 0.36,
     "real_rate": {
-     "value": -0.34,
-     "as_of": "2026-10",
+     "value": 0.39,
+     "as_of": "2026-11",
      "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
      "url": ""
     },
@@ -958,8 +918,8 @@
     "cpi_gap": 1.71,
     "real_rate": null,
     "gdp": {
-     "value": 1.67,
-     "as_of": "2026-Q3",
+     "value": 2.55,
+     "as_of": "2026-Q2",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     }
@@ -971,11 +931,12 @@
  ],
  "scores_summary": {
   "records": 7,
-  "snapshots": 28,
+  "snapshots": 29,
   "first_snapshot": "2026-12-04"
  },
  "warnings": [
   "[warn] BIS US: HTTP 503 for https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.US?startPeriod=2023-01-01&format=csv",
+  "[warn] US Treasury curve: HTTP 404 for https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page&_format=csv",
   "[warn] BIS JP: HTTP 503 for https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.JP?startPeriod=2023-01-01&format=csv",
   "[warn] BIS CN: HTTP 503 for https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.CN?startPeriod=2023-01-01&format=csv",
   "[warn] BIS IN: HTTP 503 for https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN?startPeriod=2023-01-01&format=csv",
