@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T20:56Z",
+ "generated_utc": "2027-01-02T09:33Z",
  "banks": [
   {
    "id": "fed",
@@ -76,7 +76,7 @@
      "url": ""
     },
     "gdp": {
-     "value": 2.29,
+     "value": 2.28,
      "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
@@ -95,7 +95,7 @@
    "policy": {
     "value": 2.75,
     "label": "deposit facility rate",
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "source": "ECB Data Portal (deposit facility rate)",
     "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
     "last_change": {
@@ -305,7 +305,7 @@
      "url": ""
     },
     "gdp": {
-     "value": 1.94,
+     "value": 1.83,
      "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
@@ -459,8 +459,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 0.6,
-     "as_of": "2026-11",
+     "value": 0.7,
+     "as_of": "2026-10",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -662,8 +662,8 @@
    },
    "macro": {
     "cpi": {
-     "value": 2.36,
-     "as_of": "2026-11",
+     "value": 3.09,
+     "as_of": "2026-10",
      "source": "OECD Prices (national CPI, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     },
@@ -672,10 +672,10 @@
      "mid": 2.0,
      "url": "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/"
     },
-    "cpi_gap": 0.36,
+    "cpi_gap": 1.09,
     "real_rate": {
-     "value": 0.39,
-     "as_of": "2026-11",
+     "value": -0.34,
+     "as_of": "2026-10",
      "source": "Computed: policy rate minus latest CPI y/y (ex-post)",
      "url": ""
     },
@@ -739,8 +739,8 @@
       "spread_bp": -27
      }
     ],
-    "next_bp": -2.2,
-    "next_note": "ASX: 9% probability of a move to 4.60% at the next meeting (settlement 2026-12-29). Expected change = probability x size.",
+    "next_bp": -1.5,
+    "next_note": "ASX: 6% probability of a move to 4.60% at the next meeting (settlement 2026-12-31). Expected change = probability x size.",
     "m12_bp": -27,
     "m12_note": "Not computed: no free 12-month OIS/futures strip. 2y bond spread shown as a proxy. Proxy: 2y yield minus overnight rate (average over the tenor, includes term premium).",
     "lean": "Proxy lean: Cuts",
@@ -751,11 +751,11 @@
      "Next-meeting figure is true market-implied (ASX 30-day interbank cash rate futures, ASX's own published probability). The 2y bond spread is a proxy for the 12-month view."
     ],
     "prob": {
-     "p_change": 9,
-     "p_no_change": 91,
+     "p_change": 6,
+     "p_no_change": 94,
      "to_rate": 4.6,
      "change_bp": -25,
-     "as_of": "2026-12-29",
+     "as_of": "2026-12-31",
      "source": "ASX RBA Rate Tracker (30-day interbank cash rate futures)",
      "url": "https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker"
     },
@@ -918,8 +918,8 @@
     "cpi_gap": 1.71,
     "real_rate": null,
     "gdp": {
-     "value": 2.55,
-     "as_of": "2026-Q2",
+     "value": 1.67,
+     "as_of": "2026-Q3",
      "source": "OECD Quarterly National Accounts (real GDP, % y/y)",
      "url": "https://data-explorer.oecd.org/"
     }
@@ -931,7 +931,7 @@
  ],
  "scores_summary": {
   "records": 7,
-  "snapshots": 29,
+  "snapshots": 30,
   "first_snapshot": "2026-12-04"
  },
  "warnings": [
